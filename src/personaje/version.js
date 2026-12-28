@@ -1,5 +1,5 @@
-import completa from '../frames.json'
-import medidasLigera from '../ligera.json'
+import completa from './datos/frames.json'
+import medidasLigera from './datos/ligera.json'
 
 const TELEFONO = 600 // px del lado corto de la pantalla; las tabletas usan la completa
 

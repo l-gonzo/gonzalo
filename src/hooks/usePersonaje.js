@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
-import { secciones } from './Secciones.jsx'
+import { VERTICAL } from '../pantalla.js'
+import { secciones } from '../secciones/index.jsx'
 
 // Movimiento del personaje al abrir cada sección. En las que no están, solo
 // sigue el cursor.
@@ -16,10 +17,7 @@ export const GESTOS = {
 // En vertical el contenido queda debajo del personaje, no a su lado.
 const GESTOS_VERTICAL = { ...GESTOS, skills: 'senalarAbajo' }
 
-// Igual que "Teléfono y tableta en vertical" en src/estilos.
-const vertical = window.matchMedia(
-  '(orientation: portrait), (max-width: 760px) and (min-height: 481px)',
-)
+const vertical = window.matchMedia(VERTICAL)
 const alGirarPantalla = (avisar) => {
   vertical.addEventListener('change', avisar)
   return () => vertical.removeEventListener('change', avisar)

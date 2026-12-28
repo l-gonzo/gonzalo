@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { perfiles } from './perfil.js'
-import { leerIdioma } from './idioma.js'
-import { total } from './frames.json'
-import './estilos/carga.css'
+import { leerIdioma } from '../perfil/idioma.js'
+import { perfiles } from '../perfil/index.js'
+import { total } from '../personaje/datos/frames.json'
+import '../estilos/carga.css'
 
 const MINIMO = 1500 // ms: alcanza a escribirse la firma aunque todo esté en caché
 const MAXIMO = 6000 // ms: con internet lento se entra igual; el resto sigue cargando

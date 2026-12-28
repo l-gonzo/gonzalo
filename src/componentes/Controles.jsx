@@ -1,4 +1,4 @@
-import { secciones } from './Secciones.jsx'
+import { secciones } from '../secciones/index.jsx'
 
 // Pausa, avance (en vertical) y botón a la sección siguiente; en la última, el ©.
 export default function Controles({ perfil, indice, reproduciendo, alternar, avanzar, inert }) {

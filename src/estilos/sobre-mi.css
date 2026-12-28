@@ -83,6 +83,24 @@
   }
 }
 
+/* Teléfono en vertical */
+@media (max-width: 760px) and (min-height: 481px) {
+  .panel--about .entrada {
+    font-size: 1.0625rem;
+  }
+
+  .enfoque ul {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Teléfono alto */
+@media (max-width: 760px) and (min-height: 780px) {
+  .panel--about .entrada {
+    font-size: 1.35rem;
+  }
+}
+
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .panel--about .entrada {
@@ -98,27 +116,5 @@
     margin-top: 0.25rem;
     font-size: 0.75rem;
     white-space: nowrap;
-  }
-}
-
-/* Teléfono en vertical */
-@media (max-width: 760px) and (min-height: 481px) {
-  .panel--about .entrada {
-    font-size: 1.0625rem;
-  }
-
-  .enfoque ul {
-    font-size: 0.8125rem;
-  }
-}
-
-/* Teléfono alto */
-@media (max-width: 760px) and (min-height: 780px) {
-  .panel--about .entrada {
-    font-size: 1.2rem;
-  }
-
-  .panel--about .entrada {
-    font-size: 1.35rem;
   }
 }

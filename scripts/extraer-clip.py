@@ -9,7 +9,7 @@
 1. Recorta el video igual que los frames de reposo (960x720).
 2. Lo amplía con Real-ESRGAN (realesr-general-x4v3): 4x reducido a 2x, 1920x1440.
 3. Iguala el color con public/frames/frame_0001.webp para que no se note el cambio.
-4. Guarda public/clips/<nombre>/ y anota el total en src/clips.json.
+4. Guarda public/clips/<nombre>/ y anota el total en src/personaje/datos/clips.json.
 
 Con `amplio` conserva además la orilla izquierda del video (2216x1440), para gestos
 que se salen del recorte normal.
@@ -148,7 +148,7 @@ def main():
         for tarea in tareas:
             tarea.result()
 
-    indice = RAIZ / "src/clips.json"
+    indice = RAIZ / "src/personaje/datos/clips.json"
     clips = json.loads(indice.read_text()) if indice.exists() else {}
     clips[nombre] = {"total": len(frames)} | ({"amplio": True} if amplio else {})
     indice.write_text(json.dumps(clips, indent=2) + "\n")

@@ -34,7 +34,7 @@ rmSync(DESTINO, { recursive: true, force: true })
 const carpetas = ['frames', ...readdirSync('public/clips').map((nombre) => `clips/${nombre}`)]
 await Promise.all(carpetas.map(reducir))
 
-const { ancho, alto } = JSON.parse(readFileSync('src/frames.json', 'utf8'))
+const { ancho, alto } = JSON.parse(readFileSync('src/personaje/datos/frames.json', 'utf8'))
 const medidas = { ancho: Math.round((ancho * ALTO) / alto), alto: ALTO }
-writeFileSync('src/ligera.json', JSON.stringify(medidas, null, 2) + '\n')
+writeFileSync('src/personaje/datos/ligera.json', JSON.stringify(medidas, null, 2) + '\n')
 console.log(`${carpetas.length} carpetas de ${medidas.ancho}x${medidas.alto} en ${DESTINO}`)

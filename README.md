@@ -10,12 +10,13 @@ npm run dev
 Abre http://localhost:5173. Cada push a `main` publica el sitio en
 https://l-gonzo.github.io/gonzalo/ (`.github/workflows/pages.yml`).
 
-- Textos (español e inglés) y enlaces: `src/perfil.js`
-- Secciones y orden del menú: `src/Secciones.jsx`
+- Textos: `src/perfil/es.js` y `src/perfil/en.js`; enlaces y tecnologías: `src/perfil/comun.js`
+- Secciones y orden del menú: `src/secciones`
+- Barra, controles, pantalla de carga e íconos: `src/componentes`
 - Animación: `src/personaje`
 - Estilos: `src/estilos`
 - Frames en reposo (1920x1440): `public/frames`
-- Movimientos: `public/clips`; qué hace en cada sección: `GESTOS` en `src/usePersonaje.js`
+- Movimientos: `public/clips`; qué hace en cada sección: `GESTOS` en `src/hooks/usePersonaje.js`
 - Copia reducida para teléfonos: `public/ligera`
 
 ## Revisión

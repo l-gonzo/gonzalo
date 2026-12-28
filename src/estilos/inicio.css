@@ -91,14 +91,6 @@
   }
 }
 
-/* Teléfono en horizontal */
-@media (max-height: 480px) and (orientation: landscape) {
-  .panel .saludo {
-    margin-bottom: 0.2rem;
-    font-size: 1.2rem;
-  }
-}
-
 /* Teléfono en vertical */
 @media (max-width: 760px) and (min-height: 481px) {
   .panel .saludo {
@@ -120,6 +112,11 @@
 
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
+  .panel .saludo {
+    margin-bottom: 0.2rem;
+    font-size: 1.2rem;
+  }
+
   .panel.panel--home h1 {
     font-size: 3.5rem;
   }

@@ -59,11 +59,7 @@
 .ficha .figura {
   width: 100%;
   margin-block: 0.4rem 1rem;
-}
-
-/* A este tamaño, trazos más finos */
-.ficha .figura {
-  stroke-width: 1.8;
+  stroke-width: 1.8; /* a este tamaño, trazos más finos */
 }
 
 .ficha .f-acento {
@@ -110,30 +106,6 @@
   }
 }
 
-/* Teléfono en horizontal */
-@media (max-height: 480px) and (orientation: landscape) {
-  .proyectos {
-    --dibujo: 8.5rem;
-  }
-
-  .proyectos h2 {
-    font-size: 1.0625rem;
-  }
-
-  .proyectos button {
-    padding-block: 0.35rem;
-  }
-
-  .ficha .figura {
-    margin-block: 0.2rem 0.4rem;
-  }
-
-  .ficha a {
-    margin-top: 0;
-    padding-block: 0.3rem;
-  }
-}
-
 /* Teléfono en vertical */
 @media (max-width: 760px) and (min-height: 481px) {
   .proyectos {
@@ -162,5 +134,29 @@
 
   .ficha > div {
     grid-template-rows: minmax(10.5rem, auto);
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .proyectos {
+    --dibujo: 8.5rem;
+  }
+
+  .proyectos h2 {
+    font-size: 1.0625rem;
+  }
+
+  .proyectos button {
+    padding-block: 0.35rem;
+  }
+
+  .ficha .figura {
+    margin-block: 0.2rem 0.4rem;
+  }
+
+  .ficha a {
+    margin-top: 0;
+    padding-block: 0.3rem;
   }
 }

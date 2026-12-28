@@ -5,6 +5,7 @@
   bottom: 0;
   width: 61vw;
   height: calc(100dvh - 4.5rem);
+  transition: translate 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 /* Orillas del difuminado izquierdo, en % del canvas */
@@ -45,11 +46,6 @@
   --hasta: 9%;
 }
 
-/* Habilidades: señala el mural, así que se hace a un lado para que se vea la mano. */
-.escenario {
-  transition: translate 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-
 /* Zona sensible sobre el personaje */
 .tocar {
   position: absolute;
@@ -73,7 +69,7 @@
   outline-offset: -4px;
 }
 
-.hoja {
+.fundido {
   display: none;
 }
 
@@ -114,7 +110,8 @@
     width: min(90%, var(--franja));
   }
 
-  .hoja {
+  /* El personaje se desvanece hacia abajo, donde empieza el contenido. */
+  .fundido {
     position: absolute;
     inset: -50px 0 0;
     display: block;

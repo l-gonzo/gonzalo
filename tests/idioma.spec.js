@@ -1,4 +1,4 @@
-import { perfiles } from '../src/perfil.js'
+import { perfiles } from '../src/perfil/index.js'
 import { SECCIONES, expect, ir, test } from './ayuda.js'
 
 const listo = (page) => page.locator('.carga').waitFor({ state: 'detached' })

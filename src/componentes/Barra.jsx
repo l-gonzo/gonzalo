@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { secciones } from './Secciones.jsx'
-
-const MOVIL = '(max-width: 760px)' // igual que en estilos/barra.css
+import { MOVIL } from '../pantalla.js'
+import { secciones } from '../secciones/index.jsx'
 
 export default function Barra({ perfil, idioma, actual, abierto, setAbierto, cambiarIdioma }) {
   const { interfaz } = perfil

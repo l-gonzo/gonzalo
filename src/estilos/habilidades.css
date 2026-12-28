@@ -1,4 +1,4 @@
-/* Habilidades: mural de letras. Cada fila llena el ancho (ver Fila en Secciones.jsx). */
+/* Habilidades: mural de letras. Cada fila llena el ancho (ver Fila en secciones/Habilidades.jsx). */
 .mural {
   --ancho-letras: 68vh; /* el alto del mural depende de su ancho */
   max-width: 42rem;
@@ -111,6 +111,7 @@
 
 /* Computadora y tableta en horizontal */
 @media (orientation: landscape) and (min-height: 481px) and (min-width: 761px) {
+  /* Señala el mural, así que se hace a un lado para que se vea la mano. */
   [data-seccion='skills'] .escenario {
     translate: 5vw 0;
   }
@@ -135,28 +136,6 @@
 
   .fila:nth-child(even) ul {
     line-height: 1.2;
-  }
-}
-
-/* Teléfono en horizontal */
-@media (max-height: 480px) and (orientation: landscape) {
-  .panel .competencias {
-    margin-top: 0.3rem;
-    font-size: 0.75rem;
-  }
-
-  .mural-tecnologias {
-    gap: 0.2rem 0.45rem;
-    margin-top: 0.4rem;
-    font-size: 0.75rem;
-  }
-
-  .mural-tecnologias li {
-    gap: 0.25rem;
-  }
-
-  .mural {
-    --ancho-letras: 68vh;
   }
 }
 
@@ -192,5 +171,27 @@
   .mural-tecnologias {
     row-gap: 1rem;
     margin-top: 1.75rem;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .panel .competencias {
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+  }
+
+  .mural-tecnologias {
+    gap: 0.2rem 0.45rem;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .mural-tecnologias li {
+    gap: 0.25rem;
+  }
+
+  .mural {
+    --ancho-letras: 68vh;
   }
 }

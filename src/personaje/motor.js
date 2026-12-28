@@ -95,6 +95,9 @@ export function iniciarMotor({
     return sigue
   }
 
+  const pasoActual = () =>
+    pista.nombre === MIRADA ? Math.round(pista.posicion) : Math.floor(pista.posicion)
+
   const pedirAlrededor = (paso) => {
     pista.pedir(paso)
     if (!animar) return
@@ -138,7 +141,7 @@ export function iniciarMotor({
     const objetivo = activo ? giroHacia(memoria.cursor.x, canvas, mirada) : mirada.centro
     const sigue = planear(objetivo, activo, ahora)
     const mirando = pista.nombre === MIRADA
-    const paso = mirando ? Math.round(pista.posicion) : Math.floor(pista.posicion)
+    const paso = pasoActual()
     pedirAlrededor(paso)
 
     // Si el frame exacto aún no está listo, sirve uno contiguo.
@@ -156,7 +159,7 @@ export function iniciarMotor({
 
   // En pausa: espera a que se decodifique el frame actual, lo dibuja y termina.
   const dibujarQuieto = () => {
-    const paso = pista.nombre === MIRADA ? Math.round(pista.posicion) : Math.floor(pista.posicion)
+    const paso = pasoActual()
     pedirAlrededor(paso)
     if (pista.frame(paso)) pintar(paso, 0)
     else raf = requestAnimationFrame(dibujarQuieto)

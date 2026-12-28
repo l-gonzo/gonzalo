@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react'
-import { secciones } from './Secciones.jsx'
+import { prefiereSinMovimiento } from '../pantalla.js'
+import { secciones } from '../secciones/index.jsx'
 
 const SALIDA = 170 // ms que tarda en irse una sección; igual que en estilos/panel.css
 
@@ -7,9 +8,6 @@ export const leerSeccion = () => {
   const id = window.location.hash.slice(1)
   return secciones.find((s) => s.id === id) ?? secciones[0]
 }
-
-export const prefiereSinMovimiento = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * La sección activa, que vive en la URL (#contact): funcionan "atrás" y los enlaces

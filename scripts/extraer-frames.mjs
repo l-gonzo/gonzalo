@@ -1,4 +1,4 @@
-// Extrae los frames de un video a public/frames y actualiza src/frames.json.
+// Extrae los frames de un video a public/frames y actualiza src/personaje/datos/frames.json.
 // Requiere FFmpeg instalado.
 //
 //   npm run frames -- video.mp4
@@ -42,5 +42,5 @@ const [ancho, alto] = ejecutar('ffprobe', [
   `${DESTINO}/frame_0001.webp`,
 ]).trim().split(',').map(Number)
 
-writeFileSync('src/frames.json', JSON.stringify({ total, fps: FPS, ancho, alto }, null, 2) + '\n')
+writeFileSync('src/personaje/datos/frames.json', JSON.stringify({ total, fps: FPS, ancho, alto }, null, 2) + '\n')
 console.log(`${total} frames de ${ancho}x${alto} en ${DESTINO}`)

@@ -9,7 +9,7 @@
 Una sola secuencia: orilla izquierda → centro → orilla derecha. Amplía los
 frames como `npm run clip` y genera intermedios con flujo óptico, los necesarios
 para que la cabeza avance lo mismo en cada paso. Anota total y centro en
-src/mirada.json. Requiere FFmpeg y uv.
+src/personaje/datos/mirada.json. Requiere FFmpeg y uv.
 """
 import importlib.util
 import json
@@ -132,7 +132,7 @@ def main():
     datos = {"total": len(todas), "centro": len(hasta_centro) - 1}
     escritos = len(list(destino.glob("frame_*.webp")))
     assert escritos == datos["total"], f"Se escribieron {escritos} de {datos['total']} frames"
-    (clip.RAIZ / "src/mirada.json").write_text(json.dumps(datos, indent=2) + "\n")
+    (clip.RAIZ / "src/personaje/datos/mirada.json").write_text(json.dumps(datos, indent=2) + "\n")
     print(f"mirada: {datos}")
 
 

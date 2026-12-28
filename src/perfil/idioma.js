@@ -1,4 +1,4 @@
-import { perfiles } from './perfil.js'
+import { perfiles } from './index.js'
 
 export const PRINCIPAL = 'en'
 

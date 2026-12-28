@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import Barra from './Barra.jsx'
-import Controles from './Controles.jsx'
+import Barra from './componentes/Barra.jsx'
+import Controles from './componentes/Controles.jsx'
+import useNavegacion from './hooks/useNavegacion.js'
+import usePersonaje from './hooks/usePersonaje.js'
+import { leerSeccion, useSeccion, useTraslado } from './hooks/useSeccion.js'
+import { prefiereSinMovimiento } from './pantalla.js'
+import { guardarIdioma, leerIdioma } from './perfil/idioma.js'
+import { perfiles } from './perfil/index.js'
 import AnimacionFrames from './personaje/AnimacionFrames.jsx'
+import clips from './personaje/datos/clips.json'
+import frames from './personaje/datos/frames.json'
+import mirada from './personaje/datos/mirada.json'
 import { medidas } from './personaje/version.js'
-import useNavegacion from './useNavegacion.js'
-import usePersonaje from './usePersonaje.js'
-import { leerSeccion, prefiereSinMovimiento, useSeccion, useTraslado } from './useSeccion.js'
-import { perfiles } from './perfil.js'
-import { guardarIdioma, leerIdioma } from './idioma.js'
-import frames from './frames.json'
-import clips from './clips.json'
-import mirada from './mirada.json'
 
 // En vertical, estas secciones llevan al personaje al centro y el título debajo; en las
 // demás, el título va a su lado.
@@ -93,7 +94,7 @@ export default function App() {
         />
       </div>
 
-      <div className="hoja" aria-hidden="true" />
+      <div className="fundido" aria-hidden="true" />
 
       <Controles
         perfil={perfil}

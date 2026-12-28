@@ -14,6 +14,7 @@
 .f-acento {
   stroke: var(--acento);
   stroke-width: 3.5;
+  animation: dibujar 1s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards;
 }
 
 .f-tinta {
@@ -35,10 +36,6 @@
 }
 
 /* Los trazos se dibujan y los puntos caen en su lugar. */
-.f-acento {
-  animation: dibujar 1s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards;
-}
-
 @keyframes dibujar {
   from {
     stroke-dasharray: 1;

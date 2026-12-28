@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs'
-import clips from '../src/clips.json' with { type: 'json' }
-import frames from '../src/frames.json' with { type: 'json' }
-import mirada from '../src/mirada.json' with { type: 'json' }
+import clips from '../src/personaje/datos/clips.json' with { type: 'json' }
+import frames from '../src/personaje/datos/frames.json' with { type: 'json' }
+import mirada from '../src/personaje/datos/mirada.json' with { type: 'json' }
 import { abrir, espiarFrames, expect, ir, test } from './ayuda.js'
 
 const ultimo = (page) => page.evaluate(() => window.__vistos.at(-1) ?? '')
