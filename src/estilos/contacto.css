@@ -1,0 +1,50 @@
+/* Contacto */
+.contactos {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.contactos a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(0.85rem, 2.6vh, 1.4rem) 1.25rem;
+  border-radius: 10px;
+  background: var(--relieve);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  transition: background-color 0.15s;
+}
+
+.contactos strong {
+  font-weight: 650;
+}
+
+.contactos span {
+  margin-left: auto;
+  color: var(--suave);
+  font-size: 0.85em;
+}
+
+.contactos .icono {
+  color: var(--acento);
+}
+
+.contactos a:hover {
+  background: #252b35;
+}
+
+/* Teléfono y tableta en vertical */
+@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
+  .contactos {
+    max-width: none;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .contactos {
+    margin-top: 0.75rem;
+  }
+}

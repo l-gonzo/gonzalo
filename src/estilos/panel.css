@@ -1,0 +1,269 @@
+/* Contenido */
+.panel {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: 1rem 0 4.25rem var(--margen);
+  overflow-y: auto; /* respaldo para ventanas muy bajas o zoom alto */
+  scrollbar-width: thin;
+  animation: entrar 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Entra desde el lado hacia el que se avanza y sale por el contrario. */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--sentido) * 40px));
+  }
+}
+
+.panel[data-sale='true'] {
+  opacity: 0;
+  transform: translateY(calc(var(--sentido) * -28px));
+  transition:
+    opacity 0.17s ease-in,
+    transform 0.17s ease-in;
+}
+
+.panel h1 {
+  animation: descubrir 0.75s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes descubrir {
+  from {
+    clip-path: inset(-15% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-15% -5% -20% -5%);
+  }
+}
+
+/* Los elementos de una lista aparecen uno tras otro. */
+.proyectos > li,
+.contactos li,
+.tecnologias li,
+.logros [data-visible='true'] li {
+  animation: aparecer 0.45s ease-out backwards;
+  animation-delay: calc(0.15s + var(--orden, 0) * 0.07s);
+}
+
+.panel li:nth-child(2) {
+  --orden: 1;
+}
+
+.panel li:nth-child(3) {
+  --orden: 2;
+}
+
+.panel li:nth-child(4) {
+  --orden: 3;
+}
+
+.panel li:nth-child(n + 5) {
+  --orden: 4;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.panel p {
+  max-width: 52ch;
+  color: var(--suave);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.panel > p + p {
+  margin-top: 1em;
+}
+
+.panel .titular {
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: clamp(1.25rem, 4.5vh, 2.75rem);
+}
+
+.boton {
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  background: var(--acento);
+  color: #1c1310;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.boton:hover {
+  background: #f6c0a5;
+}
+
+.enlace {
+  padding-block: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.enlace:hover {
+  color: var(--acento);
+}
+
+.icono {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.panel .entrada {
+  color: var(--texto);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  color: var(--texto);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+}
+
+.tecnologias li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.acciones + .tecnologias {
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 5vh, 3rem);
+  color: var(--suave);
+}
+
+/* Teléfono y tableta en vertical */
+@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
+  .panel {
+    position: absolute;
+    inset: var(--barra) 0 var(--pie);
+    padding: calc(var(--franja) + 1.1rem) var(--margen) 0.6rem;
+    pointer-events: none; /* deja tocar al personaje */
+  }
+
+  .panel > * {
+    pointer-events: auto;
+  }
+
+  .panel h1 {
+    position: absolute;
+    top: calc(var(--franja) * 0.36); /* las manos del personaje pasan por debajo */
+    left: var(--margen);
+    margin: 0;
+    translate: 0 -50%;
+    font-size: 2.25rem;
+  }
+
+  [data-amplia='true'] .panel {
+    justify-content: flex-start;
+    padding-top: var(--franja);
+  }
+
+  [data-amplia='true'] .panel h1 {
+    position: static;
+    margin-bottom: 0.9rem;
+    translate: none;
+  }
+}
+
+/* Tableta en vertical */
+@media (orientation: portrait) and (min-width: 761px) {
+  .panel {
+    padding-top: calc(var(--franja) + 1.5rem);
+  }
+
+  .panel h1 {
+    font-size: 3.25rem;
+  }
+
+  .panel p {
+    max-width: 60ch;
+  }
+
+  .panel .titular {
+    max-width: none;
+  }
+}
+
+/* Teléfono en vertical */
+@media (max-width: 760px) and (min-height: 481px) {
+  .panel .titular {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .panel p {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .panel > p + p {
+    margin-top: 0.6em;
+  }
+}
+
+/* Teléfono alto */
+@media (max-width: 760px) and (min-height: 780px) {
+  .panel p {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .panel {
+    justify-content: safe center;
+    padding-block: 0.25rem 0.5rem;
+  }
+
+  .panel h1 {
+    margin-bottom: 0.6rem;
+    font-size: 1.75rem;
+  }
+
+  .panel p {
+    margin-top: 0;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .panel .entrada {
+    font-size: 1rem;
+  }
+
+  .panel > p + p {
+    margin-top: 0.4rem;
+  }
+
+  .acciones {
+    margin-top: 0.75rem;
+  }
+
+  .acciones + .tecnologias {
+    margin-top: 0.75rem;
+  }
+}

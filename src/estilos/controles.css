@@ -1,0 +1,147 @@
+.avance {
+  display: none;
+}
+
+/* En horizontal los controles se acomodan solos; en vertical forman el pie. */
+.controles {
+  display: contents;
+}
+
+.pausa {
+  position: absolute;
+  right: 1.25rem;
+  z-index: 2;
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #4a505c;
+  border-radius: 50%;
+  background: rgb(15 17 20 / 0.8);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.pausa:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* Siguiente sección: abajo a la izquierda; en pantallas pequeñas, junto a la pausa. */
+.siguiente {
+  position: fixed;
+  bottom: 1.25rem;
+  left: var(--margen);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--suave);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.siguiente svg {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.2s;
+}
+
+.siguiente:hover {
+  color: var(--texto);
+}
+
+.siguiente:hover svg {
+  translate: 0 3px;
+}
+
+.siguiente[data-inicio='true'] svg {
+  animation: asomar 1.4s 2s ease-in-out 3;
+}
+
+@keyframes asomar {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Teléfono y tableta en vertical */
+@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
+  .controles {
+    position: absolute;
+    right: var(--margen);
+    bottom: 0;
+    left: var(--margen);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--pie);
+  }
+
+  .pausa {
+    position: static;
+    flex: none;
+    background: none;
+  }
+
+  .avance {
+    flex: 1;
+    display: grid;
+    grid-auto-flow: column;
+    gap: 5px;
+  }
+
+  .avance i {
+    height: 3px;
+    border-radius: 2px;
+    background: #333c49;
+    transition: background-color 0.3s;
+  }
+
+  .avance i[data-visto='true'] {
+    background: var(--acento);
+  }
+
+  .siguiente {
+    position: static;
+    padding-inline: 1.1rem;
+    border-radius: 22px;
+    background: var(--pizarra);
+    color: var(--texto);
+  }
+}
+
+/* Tableta en vertical */
+@media (orientation: portrait) and (min-width: 761px) {
+  .pausa,
+  .siguiente {
+    font-size: 17px;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .siguiente {
+    right: calc(1.25rem + 44px + 0.6rem);
+    left: auto;
+    justify-content: center;
+    width: 44px;
+    border: 1px solid #4a505c;
+    border-radius: 50%;
+    background: rgb(15 17 20 / 0.8);
+  }
+
+  .siguiente span {
+    display: none;
+  }
+}

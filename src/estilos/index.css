@@ -1,0 +1,13 @@
+/* El orden importa: lo general va antes que cada sección. */
+@import './base.css';
+@import './panel.css';
+@import './figuras.css';
+@import './inicio.css';
+@import './sobre-mi.css';
+@import './tiempo.css';
+@import './proyectos.css';
+@import './habilidades.css';
+@import './contacto.css';
+@import './barra.css';
+@import './personaje.css';
+@import './controles.css';

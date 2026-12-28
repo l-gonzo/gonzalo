@@ -1,0 +1,55 @@
+import { abrir, expect, test } from './ayuda.js'
+
+test('Proyectos abre uno a la vez', async ({ page }) => {
+  await abrir(page, 'projects')
+  for (const i of [1, 2, 0]) {
+    await page.locator('.proyectos button').nth(i).click()
+    await expect(page.locator('.proyectos [data-abierto=true]')).toHaveCount(1)
+    await expect(page.locator('.ficha').nth(i)).toBeVisible()
+  }
+})
+
+test('Experiencia muestra los logros del puesto elegido', async ({ page }) => {
+  await abrir(page, 'experience')
+  const botones = page.locator('.linea button')
+  for (let i = 0; i < (await botones.count()); i++) {
+    await botones.nth(i).click()
+    await expect(botones.nth(i)).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.locator('.logros > [data-visible=true]')).toHaveCount(1)
+  }
+})
+
+test('Habilidades marca las tecnologías de cada una', async ({ page }) => {
+  await abrir(page, 'skills', 'es')
+  const activas = page.locator('.mural [data-estado=activa]')
+  await page.locator('.fila button').first().focus()
+  await page.keyboard.press('Enter')
+  await expect(activas.first()).toContainText('Machine learning')
+  await page.keyboard.press('Enter')
+  await expect(activas).toHaveCount(0)
+  await page.locator('.mural-tecnologias li').first().hover()
+  await expect(activas.first()).toBeVisible()
+  await page.mouse.move(1300, 300)
+  await expect(activas).toHaveCount(0)
+})
+
+test('los roles se turnan y la pausa los detiene', async ({ page }) => {
+  await abrir(page)
+  const rol = page.locator('.roles [data-estado=actual]')
+  const primero = await rol.textContent()
+  await expect(rol).not.toHaveText(primero, { timeout: 6000 })
+  await page.locator('.pausa').click()
+  const detenido = await rol.textContent()
+  await page.waitForTimeout(3200)
+  await expect(rol).toHaveText(detenido)
+})
+
+test('no pide nada a otros sitios', async ({ page, baseURL }) => {
+  const externas = []
+  page.on('request', (r) => {
+    if (!r.url().startsWith(baseURL) && !/^(data|blob):/.test(r.url())) externas.push(r.url())
+  })
+  await abrir(page)
+  await page.waitForLoadState('networkidle')
+  expect(externas).toEqual([])
+})

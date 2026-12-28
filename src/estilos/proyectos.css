@@ -1,0 +1,166 @@
+/* Proyectos: los nombres en grande y uno abierto a la vez */
+.proyectos {
+  --dibujo: clamp(10rem, 19vw, 18rem);
+  max-width: 42rem;
+}
+
+.proyectos h2 {
+  font-size: clamp(1.25rem, min(2.1vw, 4.2vh), 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.proyectos button {
+  width: 100%;
+  padding: clamp(0.4rem, 1.4vh, 0.8rem) 0;
+  border: 0;
+  background: none;
+  color: #7f8898;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.proyectos button:hover,
+.proyectos [data-abierto='true'] button {
+  color: var(--texto);
+}
+
+.ficha {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.25s,
+    visibility 0.45s;
+}
+
+[data-abierto='true'] > .ficha {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.ficha > div {
+  display: grid;
+  grid-template-columns: var(--dibujo) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* La altura es la del dibujo: igual en los tres, para que nada brinque al cambiar. */
+.ficha .figura {
+  width: 100%;
+  margin-block: 0.4rem 1rem;
+}
+
+/* A este tamaño, trazos más finos */
+.ficha .figura {
+  stroke-width: 1.8;
+}
+
+.ficha .f-acento {
+  stroke-width: 2.4;
+}
+
+.proyectos > li:not([data-abierto='true']) .figura * {
+  animation: none;
+}
+
+.ficha a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0;
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.ficha a:hover {
+  color: var(--texto);
+}
+
+.ficha a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Teléfono y tableta en vertical */
+@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
+  .proyectos {
+    max-width: none;
+  }
+}
+
+/* Tableta en vertical */
+@media (orientation: portrait) and (min-width: 761px) {
+  .proyectos {
+    --dibujo: 14rem;
+  }
+
+  .proyectos h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .proyectos {
+    --dibujo: 8.5rem;
+  }
+
+  .proyectos h2 {
+    font-size: 1.0625rem;
+  }
+
+  .proyectos button {
+    padding-block: 0.35rem;
+  }
+
+  .ficha .figura {
+    margin-block: 0.2rem 0.4rem;
+  }
+
+  .ficha a {
+    margin-top: 0;
+    padding-block: 0.3rem;
+  }
+}
+
+/* Teléfono en vertical */
+@media (max-width: 760px) and (min-height: 481px) {
+  .proyectos {
+    --dibujo: 8.5rem;
+  }
+
+  .proyectos h2 {
+    font-size: 1.1875rem;
+  }
+
+  .ficha > div {
+    grid-template-rows: minmax(9.25rem, auto); /* el texto más largo: la lista no brinca */
+    gap: 0.9rem;
+  }
+}
+
+/* Teléfono alto */
+@media (max-width: 760px) and (min-height: 780px) {
+  .proyectos h2 {
+    font-size: 1.4rem;
+  }
+
+  .proyectos button {
+    padding-block: 0.65rem;
+  }
+
+  .ficha > div {
+    grid-template-rows: minmax(10.5rem, auto);
+  }
+}

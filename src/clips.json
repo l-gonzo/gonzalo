@@ -1,0 +1,21 @@
+{
+  "saludo": {
+    "total": 81
+  },
+  "pulgar": {
+    "total": 84
+  },
+  "teclear": {
+    "total": 89
+  },
+  "lentes": {
+    "total": 80
+  },
+  "asentir": {
+    "total": 71
+  },
+  "senalar": {
+    "total": 89,
+    "amplio": true
+  }
+}
