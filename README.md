@@ -8,7 +8,7 @@ npm run dev
 ```
 
 Abre http://localhost:5173. Cada push a `main` publica el sitio en
-https://l-gonzo.github.io/gonzalo/ (`.github/workflows/pages.yml`).
+https://l-gonzo.github.io/ (`.github/workflows/pages.yml`).
 
 - Textos: `src/perfil/es.js` y `src/perfil/en.js`; enlaces y tecnologías: `src/perfil/comun.js`
 - Secciones y orden del menú: `src/secciones`
