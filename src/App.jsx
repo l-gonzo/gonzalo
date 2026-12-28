@@ -38,9 +38,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = idioma
-    document.title =
-      actual.id === 'home' ? perfil.nombre : `${actual.nombre(perfil)} | ${perfil.nombre}`
-  }, [actual, idioma, perfil])
+  }, [idioma])
 
   const cambiarIdioma = () => {
     const otro = idioma === 'es' ? 'en' : 'es'

@@ -53,3 +53,13 @@ test('no pide nada a otros sitios', async ({ page, baseURL }) => {
   await page.waitForLoadState('networkidle')
   expect(externas).toEqual([])
 })
+
+test('los íconos de la pestaña y del teléfono existen', async ({ page, request }) => {
+  await page.goto('/')
+  const enlaces = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+  await expect(enlaces).toHaveCount(2)
+  for (const enlace of await enlaces.evaluateAll((lista) => lista.map((e) => e.href))) {
+    const respuesta = await request.get(enlace)
+    expect(respuesta.headers()['content-type'], enlace).toMatch(/^image\//)
+  }
+})

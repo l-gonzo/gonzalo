@@ -16,7 +16,7 @@ for (const locale of ['es-MX', 'fr-FR']) {
       await page.reload()
       await listo(page)
       await expect(page.locator('html')).toHaveAttribute('lang', 'es')
-      await expect(page).toHaveTitle(/^Contacto/)
+      await expect(page).toHaveTitle('Gonzalo')
     })
   })
 }
