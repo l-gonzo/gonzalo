@@ -59,8 +59,8 @@ export function useSeccion({ alCambiar, alSalir }) {
 }
 
 /**
- * En vertical el personaje cambia de tamaño y lugar entre secciones amplias y las
- * demás: va de uno a otro sin salto. `lugarRef` guarda dónde estaba antes del cambio.
+ * En vertical el personaje cambia de tamaño y lugar según la sección:
+ * va de uno a otro sin salto. `lugarRef` guarda dónde estaba antes del cambio.
  */
 export function useTraslado(escenarioRef, lugarRef, mostrada) {
   useLayoutEffect(() => {

@@ -12,7 +12,8 @@ import frames from './frames.json'
 import clips from './clips.json'
 import mirada from './mirada.json'
 
-// En vertical, las secciones con poco contenido muestran al personaje en grande.
+// En vertical, estas secciones llevan al personaje al centro y el título debajo; en las
+// demás, el título va a su lado.
 const AMPLIAS = ['home', 'contact']
 
 export default function App() {

@@ -1,6 +1,6 @@
 import { secciones } from './Secciones.jsx'
 
-// Pausa, avance (en vertical) y botón a la sección siguiente.
+// Pausa, avance (en vertical) y botón a la sección siguiente; en la última, el ©.
 export default function Controles({ perfil, indice, reproduciendo, alternar, avanzar, inert }) {
   const { interfaz } = perfil
   const siguiente = secciones[indice + 1]
@@ -24,7 +24,7 @@ export default function Controles({ perfil, indice, reproduciendo, alternar, ava
           <i key={id} data-visto={i <= indice} />
         ))}
       </div>
-      {siguiente && (
+      {siguiente ? (
         <button
           type="button"
           className="siguiente"
@@ -37,6 +37,10 @@ export default function Controles({ perfil, indice, reproduciendo, alternar, ava
           </svg>
           <span>{siguiente.nombre(perfil)}</span>
         </button>
+      ) : (
+        <small className="derechos">
+          © {new Date().getFullYear()} {perfil.marca}
+        </small>
       )}
     </div>
   )

@@ -88,17 +88,17 @@
     height: var(--franja);
   }
 
-  /* Cabeza y hombros: el resto queda detrás de la hoja. */
+  /* Completo, hasta la laptop; abajo se funde con el fondo, detrás del contenido. */
   .escenario canvas {
     top: 0;
     bottom: auto;
-    left: 72%;
-    --cuadro: calc(var(--franja) / 0.62 * 4 / 3);
+    left: 68%;
+    --cuadro: clamp(74vw, var(--franja) / 0.92 * 4 / 3, 122vw);
   }
 
   .tocar {
-    left: 72%;
-    width: min(56%, var(--franja) * 1.3);
+    left: 68%;
+    width: min(64%, var(--franja) * 1.1);
     height: 100%;
   }
 
@@ -116,41 +116,19 @@
 
   .hoja {
     position: absolute;
-    inset: 0;
+    inset: -50px 0 0;
     display: block;
     translate: 0 calc(var(--barra) + var(--franja));
+    background: linear-gradient(transparent, var(--fondo) 62px);
     transition: translate 0.62s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
+}
 
-  .hoja::before,
-  .hoja::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transition: opacity 0.4s;
-  }
-
-  .hoja::before {
-    border-radius: 28px 28px 0 0;
-    background: #151920;
-    box-shadow:
-      inset 0 1px 0 #333c49,
-      0 -18px 40px rgb(0 0 0 / 0.35);
-  }
-
-  /* En las secciones amplias el personaje se funde con el fondo. */
-  .hoja::after {
-    top: -70px;
-    background: linear-gradient(transparent, var(--fondo) 80px);
-    opacity: 0;
-  }
-
-  [data-amplia='true'] .hoja::before {
-    opacity: 0;
-  }
-
-  [data-amplia='true'] .hoja::after {
-    opacity: 1;
+/* Tableta en horizontal: más cerca de lo que daría su ancho */
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 481px) and (max-aspect-ratio: 155/100) {
+  .escenario {
+    right: -8vw;
+    width: 70vw;
   }
 }
 

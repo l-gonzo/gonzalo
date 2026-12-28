@@ -104,16 +104,30 @@ h2 {
   .pantalla {
     --barra: 56px;
     --pie: 64px;
-    --texto-amplio: 18.5rem;
-    --franja: clamp(100px, 60dvh - 284px, 240px);
-    --hoja: #151920;
-    --relieve: #212833;
+    /* Alto que ocupa el contenido de cada sección; el resto es del personaje. */
+    --contenido: 18.5rem;
+    --franja: calc(100dvh - var(--barra) - var(--pie) - var(--contenido));
     display: block;
   }
 
-  .pantalla[data-amplia='true'] {
-    --franja: calc(100dvh - var(--barra) - var(--pie) - var(--texto-amplio));
-    --hoja: var(--fondo);
+  .pantalla[data-seccion='about'] {
+    --contenido: 23.4rem;
+  }
+
+  .pantalla[data-seccion='experience'] {
+    --contenido: 25rem;
+  }
+
+  .pantalla[data-seccion='projects'] {
+    --contenido: 20.2rem;
+  }
+
+  .pantalla[data-seccion='education'] {
+    --contenido: 19.2rem;
+  }
+
+  .pantalla[data-seccion='skills'] {
+    --contenido: 21.8rem;
   }
 }
 
@@ -126,15 +140,48 @@ h2 {
   .pantalla {
     --barra: 80px;
     --pie: 92px;
-    --franja: 27dvh;
-    --texto-amplio: 21rem;
+    --contenido: 21rem;
+  }
+
+  .pantalla[data-seccion='about'],
+  .pantalla[data-seccion='experience'] {
+    --contenido: 27.6rem;
+  }
+
+  .pantalla[data-seccion='projects'] {
+    --contenido: 23.6rem;
+  }
+
+  .pantalla[data-seccion='education'] {
+    --contenido: 20.6rem;
+  }
+
+  .pantalla[data-seccion='skills'] {
+    --contenido: 26.6rem;
   }
 }
 
 /* Teléfono alto */
 @media (max-width: 760px) and (min-height: 780px) {
   .pantalla {
-    --texto-amplio: 20rem;
+    --contenido: 20rem;
+  }
+
+  .pantalla[data-seccion='about'],
+  .pantalla[data-seccion='experience'] {
+    --contenido: 27.8rem;
+  }
+
+  .pantalla[data-seccion='projects'] {
+    --contenido: 24.4rem;
+  }
+
+  .pantalla[data-seccion='education'] {
+    --contenido: 21.2rem;
+  }
+
+  .pantalla[data-seccion='skills'] {
+    --contenido: 27rem;
   }
 }
 

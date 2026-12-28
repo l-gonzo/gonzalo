@@ -76,6 +76,21 @@ test.describe('teléfono', () => {
   })
 })
 
+for (const [acomodo, width, height, gesto, otro] of [
+  ['al lado en computadora', 1440, 810, 'senalar', 'senalarAbajo'],
+  ['abajo en tableta vertical', 820, 1180, 'senalarAbajo', 'senalar'],
+  ['abajo en teléfono', 390, 844, 'senalarAbajo', 'senalar'],
+]) {
+  test(`en habilidades señala el texto: ${acomodo}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const pedidos = anotarDescargas(page)
+    await espiarFrames(page)
+    await abrir(page, 'skills')
+    await vio(page, gesto)
+    expect([...pedidos].some((carpeta) => carpeta.endsWith(`/${otro}`))).toBe(false)
+  })
+}
+
 test('hace el movimiento de cada sección sin interrumpirlo', async ({ page }) => {
   await espiarFrames(page)
   await abrir(page, 'about')

@@ -160,7 +160,7 @@
   .panel {
     position: absolute;
     inset: var(--barra) 0 var(--pie);
-    padding: calc(var(--franja) + 1.1rem) var(--margen) 0.6rem;
+    padding: calc(var(--franja) + 0.7rem) var(--margen) 0.4rem;
     pointer-events: none; /* deja tocar al personaje */
   }
 
@@ -170,7 +170,7 @@
 
   .panel h1 {
     position: absolute;
-    top: calc(var(--franja) * 0.36); /* las manos del personaje pasan por debajo */
+    top: max(1.75rem, var(--franja) * 0.17); /* las manos del personaje pasan por debajo */
     left: var(--margen);
     margin: 0;
     translate: 0 -50%;
@@ -191,10 +191,6 @@
 
 /* Tableta en vertical */
 @media (orientation: portrait) and (min-width: 761px) {
-  .panel {
-    padding-top: calc(var(--franja) + 1.5rem);
-  }
-
   .panel h1 {
     font-size: 3.25rem;
   }

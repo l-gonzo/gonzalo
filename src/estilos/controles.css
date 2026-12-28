@@ -74,6 +74,19 @@
   }
 }
 
+/* En la última sección, en el lugar de "siguiente" */
+.derechos {
+  position: fixed;
+  bottom: 1.25rem;
+  left: var(--margen);
+  z-index: 2;
+  color: var(--suave);
+  font-size: 0.9375rem;
+  line-height: 44px;
+  white-space: nowrap;
+  animation: aparecer 0.45s 0.3s ease-out backwards;
+}
+
 /* Teléfono y tableta en vertical */
 @media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
   .controles {
@@ -118,6 +131,10 @@
     border-radius: 22px;
     background: var(--pizarra);
     color: var(--texto);
+  }
+
+  .derechos {
+    position: static;
   }
 }
 

@@ -17,5 +17,8 @@
   "senalar": {
     "total": 89,
     "amplio": true
+  },
+  "senalarAbajo": {
+    "total": 92
   }
 }

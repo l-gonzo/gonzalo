@@ -2,6 +2,7 @@
 // Cada texto existe en español (es) y en inglés (en): si cambias uno, cambia el otro.
 
 const nombre = 'Luis Gonzalo'
+const marca = 'Gonzalo' // en la barra y en el ©
 const correo = '' // Escribe tu correo para que aparezca en la página.
 const enlaces = [
   { etiqueta: 'LinkedIn', texto: 'in/l-gonzalo', icono: 'linkedin', url: 'https://www.linkedin.com/in/l-gonzalo' },
@@ -70,6 +71,7 @@ const enEn = herramientas('Statistics')
 
 const es = {
   nombre,
+  marca,
   saludo: 'Hola, soy',
   roles: ['Ingeniero de software', 'Desarrollador web', 'Ingeniero en aprendizaje automático', 'Científico de datos'],
   principales,
@@ -218,6 +220,7 @@ const es = {
 
 const en = {
   nombre,
+  marca,
   saludo: 'Hi, I’m',
   roles: ['Software engineer', 'Web developer', 'Machine learning engineer', 'Data scientist'],
   principales,

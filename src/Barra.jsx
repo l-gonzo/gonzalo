@@ -45,7 +45,7 @@ export default function Barra({ perfil, idioma, actual, abierto, setAbierto, cam
     <header className="barra" data-abierto={abierto}>
       {/* En el inicio el nombre ya es el título. */}
       <a className="marca" href="#home" data-visible={indice > 0 || abierto}>
-        {perfil.nombre}
+        {perfil.marca}
       </a>
 
       <button

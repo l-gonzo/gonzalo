@@ -77,13 +77,17 @@
     font-size: 1.7rem;
   }
 
+  .panel.panel--home h1 {
+    font-size: min((100vw - 2 * var(--margen)) / 5, 10.5dvh);
+  }
+
   .panel .saludo {
     margin-bottom: 0;
     font-size: 1.7rem;
   }
 
   .pantalla[data-seccion='home'] {
-    --texto-amplio: 22rem;
+    --contenido: 24rem;
   }
 }
 
@@ -103,14 +107,14 @@
   }
 
   .pantalla[data-seccion='home'] {
-    --texto-amplio: 19.75rem; /* lleva un renglón más: el saludo */
+    --contenido: 19.75rem; /* lleva un renglón más: el saludo */
   }
 }
 
 /* Teléfono alto */
 @media (max-width: 760px) and (min-height: 780px) {
   .pantalla[data-seccion='home'] {
-    --texto-amplio: 21.5rem; /* lleva un renglón más: el saludo */
+    --contenido: 21.5rem; /* lleva un renglón más: el saludo */
   }
 }
 
