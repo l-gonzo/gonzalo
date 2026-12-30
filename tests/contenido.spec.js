@@ -63,3 +63,11 @@ test('los íconos de la pestaña y del teléfono existen', async ({ page, reques
     expect(respuesta.headers()['content-type'], enlace).toMatch(/^image\//)
   }
 })
+
+test('la vista previa al compartir apunta a una imagen que existe', async ({ page, request }) => {
+  await abrir(page)
+  const imagen = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(imagen).toMatch(/^https:\/\/l-gonzo\.github\.io\//)
+  const respuesta = await request.get(new URL(imagen).pathname)
+  expect(respuesta.headers()['content-type']).toBe('image/jpeg')
+})

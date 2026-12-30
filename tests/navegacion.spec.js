@@ -86,6 +86,25 @@ test.describe('teléfono', () => {
   })
 })
 
+test.describe('teléfono, deslizar rápido', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('cuenta el segundo gesto aunque la sección se reemplace a la mitad', async ({ page }) => {
+    await abrir(page)
+    const sesion = await page.context().newCDPSession(page)
+    const tocar = (type, y) =>
+      sesion.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 180, y }] : [] })
+    await tocar('touchStart', 700)
+    await tocar('touchMove', 560)
+    await tocar('touchEnd')
+    await tocar('touchStart', 700) // sobre la sección que se está yendo
+    await expect(page.locator('.panel--about')).toBeVisible()
+    await tocar('touchMove', 560)
+    await tocar('touchEnd')
+    await enSeccion(page, 'experience')
+  })
+})
+
 test('el indicador del menú queda sobre la sección activa', async ({ page }) => {
   await abrir(page)
   await ir(page, 'skills')

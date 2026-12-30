@@ -85,6 +85,9 @@ export default function useNavegacion(mover, activa) {
               arriba: panelSeMueve(-1),
             }
           : null
+      // En el elemento tocado y no en la ventana: si su sección se reemplaza a medio
+      // gesto, el evento ya solo le llega a él.
+      e.target.addEventListener('touchend', alSoltar, { passive: true, once: true })
     }
     const alSoltar = (e) => {
       if (!toque) return
@@ -107,12 +110,11 @@ export default function useNavegacion(mover, activa) {
 
     window.addEventListener('wheel', alGirar, { passive: true })
     window.addEventListener('touchstart', alTocar, { passive: true })
-    window.addEventListener('touchend', alSoltar, { passive: true })
     window.addEventListener('keydown', alTeclear)
     return () => {
       window.removeEventListener('wheel', alGirar)
       window.removeEventListener('touchstart', alTocar)
-      window.removeEventListener('touchend', alSoltar)
+      toque = null
       window.removeEventListener('keydown', alTeclear)
     }
   }, [activa])
