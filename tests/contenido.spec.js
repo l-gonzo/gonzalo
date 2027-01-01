@@ -72,19 +72,19 @@ test('la vista previa al compartir apunta a una imagen que existe', async ({ pag
   expect(respuesta.headers()['content-type']).toBe('image/jpeg')
 })
 
-test('el correo no está en la página ni en el código hasta pedirlo', async ({ page, request }) => {
+test('el correo se copia sin aparecer nunca en la página ni en el código', async ({ page, request, context }) => {
   const direccion = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i
-  await abrir(page, 'contact')
-  expect(await page.content()).not.toMatch(direccion)
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await abrir(page, 'contact', 'es')
   for (const url of await page.locator('script[src]').evaluateAll((lista) => lista.map((e) => e.src))) {
     expect((await (await request.get(url)).text()).match(direccion)).toBeNull()
   }
-  await page.locator('.contactos button').click()
-  const enlace = page.locator('.contactos a[href^="mailto:"]')
-  await expect(enlace).toContainText(direccion)
-  await expect(enlace).toBeFocused()
-  for (const width of [390, 360, 320]) {
-    await page.setViewportSize({ width, height: 640 })
-    expect(await enlace.evaluate((e) => e.scrollWidth - e.clientWidth), `${width}`).toBe(0)
-  }
+  const boton = page.locator('.contactos button')
+  await page.setViewportSize({ width: 320, height: 640 })
+  await boton.click()
+  await expect(boton).toContainText('Dirección copiada')
+  expect(await boton.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0)
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(direccion)
+  expect(await page.content()).not.toMatch(direccion)
+  await expect(boton).toContainText('Escribir')
 })

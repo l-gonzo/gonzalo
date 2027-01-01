@@ -64,13 +64,6 @@
   }
 }
 
-/* Teléfono en vertical: el correo, ya mostrado, cabe junto a su nombre */
-@media (max-width: 760px) and (min-height: 481px) {
-  .contactos span {
-    font-size: min(0.9375rem, 3.7vw);
-  }
-}
-
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .contactos {
