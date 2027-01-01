@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { prefiereSinMovimiento } from '../pantalla.js'
 
 const VISIBLE = 140 // px de la ventana que siempre quedan a la vista al arrastrarla
@@ -7,11 +7,10 @@ const VISIBLE = 140 // px de la ventana que siempre quedan a la vista al arrastr
  * La ventana de una sección. Rojo: la cierra y regresa a Inicio. Amarillo: la guarda en el
  * dock. Verde o doble clic en la barra: la agranda. Con el ratón se arrastra desde la barra.
  */
-export default function Ventana({ titulo, interfaz, sale, minima, setMinima, children }) {
+export default function Ventana({ titulo, interfaz, sale, minima, setMinima, grande, setGrande, children }) {
   const ref = useRef(null)
   const lugar = useRef([0, 0])
   const agarre = useRef(null)
-  const [grande, setGrande] = useState(false)
   const antes = useRef(null)
 
   // El contenido se acomoda una sola vez, a su tamaño final; lo que se anima es la escala.

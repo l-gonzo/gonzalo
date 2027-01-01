@@ -20,6 +20,7 @@ import { medidas } from './personaje/version.js'
 
 export default function App() {
   const [minima, setMinima] = useState(false) // la ventana, guardada en el dock
+  const [grandes, setGrandes] = useState({}) // por sección: si su ventana quedó agrandada
   const [idioma, setIdioma] = useState(leerIdioma)
   const [reproduciendo, setReproduciendo] = useState(() => !prefiereSinMovimiento())
   const [cargada, setCargada] = useState(false) // el reposo del personaje
@@ -99,6 +100,8 @@ export default function App() {
             sale={sale}
             minima={minima}
             setMinima={setMinima}
+            grande={Boolean(grandes[mostrada.id])}
+            setGrande={(grande) => setGrandes({ ...grandes, [mostrada.id]: grande })}
           >
             {panel}
           </Ventana>
