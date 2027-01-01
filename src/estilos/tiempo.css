@@ -1,7 +1,6 @@
 /* Línea de tiempo a escala: cada barra ocupa los meses reales. */
 .linea {
-  --alto: clamp(2.1rem, 5.4vh, 2.9rem);
-  max-width: 42rem;
+  --alto: clamp(2.1rem, 6.4vh, 3.6rem);
 }
 
 .anios {
@@ -85,8 +84,7 @@
 
 .logros {
   display: grid;
-  max-width: 42rem;
-  margin-top: clamp(0.6rem, 2.6vh, 1.6rem);
+  margin-top: clamp(0.6rem, 4vh, 2.5rem);
 }
 
 .logros > div {
@@ -121,7 +119,7 @@
   position: relative;
   padding-left: 1rem;
   color: var(--suave);
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  font-size: clamp(0.9375rem, 1.25vw, 1.2rem);
   line-height: 1.4;
 }
 
@@ -193,11 +191,40 @@
   margin-top: 0.6rem;
 }
 
+/* En horizontal: el puesto a la izquierda y sus logros a la derecha */
+@media (orientation: landscape) and (min-width: 761px), (orientation: landscape) and (max-height: 480px) {
+  .logros > div {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.5fr);
+    column-gap: clamp(1.5rem, 5vw, 5rem);
+  }
+
+  .linea {
+    --alto: clamp(1.55rem, 7.6vh, 5rem);
+  }
+
+  .linea--estudios {
+    --alto: clamp(1.75rem, 9.5vh, 6rem);
+  }
+
+  .logros h2 {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .logros .tecnologias {
+    align-content: flex-start;
+  }
+
+  .logros div > ul:not(.tecnologias) {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
 /* Teléfono y tableta en vertical */
 @media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
-  .linea,
-  .logros {
-    max-width: none;
+  .linea--estudios ul {
+    gap: 3rem;
   }
 }
 

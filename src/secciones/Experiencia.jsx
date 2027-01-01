@@ -4,13 +4,12 @@ import { escalaDe } from './escala.js'
 import Tecnologias from './Tecnologias.jsx'
 
 // Los detalles ocupan la misma celda: el espacio es siempre el del más largo y
-// el personaje no cambia de tamaño al elegir otro puesto.
-export default function Experiencia({ titulo, lista }) {
+// nada brinca al elegir otro puesto.
+export default function Experiencia({ lista }) {
   const [elegido, setElegido] = useState(0)
   const { anios, barras } = escalaDe(lista)
   return (
     <>
-      <h1>{titulo}</h1>
       <div className="linea">
         <Anios anios={anios} />
         <ul>

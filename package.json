@@ -10,6 +10,7 @@
     "frames": "node scripts/extraer-frames.mjs",
     "clip": "uv run scripts/extraer-clip.py",
     "mirada": "uv run scripts/crear-mirada.py",
+    "transicion": "uv run scripts/crear-transicion.py",
     "ligera": "node scripts/crear-ligera.mjs",
     "lint": "eslint .",
     "test": "playwright test"

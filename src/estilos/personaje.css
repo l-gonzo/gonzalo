@@ -5,7 +5,22 @@
   bottom: 0;
   width: 61vw;
   height: calc(100dvh - 4.5rem);
-  transition: translate 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  --cuadro: min(100%, (100dvh - 4.5rem) * 4 / 3);
+}
+
+/* Dentro de la laptop no se ve ni se dibuja. */
+[data-vista='laptop'] :is(.escenario, .fundido) {
+  visibility: hidden;
+}
+
+/* El video que lleva de uno a otra (camara.js) */
+.camara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Orillas del difuminado izquierdo, en % del canvas */
@@ -24,7 +39,6 @@
 /* --cuadro es el ancho de un frame normal. El canvas mide 148/960 más por la
    izquierda, para los movimientos amplios; por eso su centro está en 56.68 %. */
 .escenario canvas {
-  --cuadro: min(100%, (100dvh - 4.5rem) * 4 / 3);
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -82,42 +96,29 @@
     left: 0;
     width: auto;
     height: var(--franja);
+    --cuadro: min(134vw, var(--franja) * 1.08 * 4 / 3);
   }
 
   /* Completo, hasta la laptop; abajo se funde con el fondo, detrás del contenido. */
   .escenario canvas {
-    top: 0;
-    bottom: auto;
-    left: 68%;
-    --cuadro: clamp(74vw, var(--franja) / 0.92 * 4 / 3, 122vw);
-  }
-
-  .tocar {
-    left: 68%;
-    width: min(64%, var(--franja) * 1.1);
-    height: 100%;
-  }
-
-  [data-amplia='true'] .escenario canvas {
     top: auto;
     bottom: -8%;
     left: 50%;
-    --cuadro: min(134vw, var(--franja) * 1.08 * 4 / 3);
   }
 
-  [data-amplia='true'] .tocar {
-    left: 50%;
+  .tocar {
     width: min(90%, var(--franja));
+    height: 100%;
   }
 
   /* El personaje se desvanece hacia abajo, donde empieza el contenido. */
   .fundido {
     position: absolute;
     inset: -50px 0 0;
+    pointer-events: none;
     display: block;
     translate: 0 calc(var(--barra) + var(--franja));
     background: linear-gradient(transparent, var(--fondo) 62px);
-    transition: translate 0.62s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
 

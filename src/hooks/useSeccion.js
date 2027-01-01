@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { prefiereSinMovimiento } from '../pantalla.js'
 import { secciones } from '../secciones/index.jsx'
 
@@ -9,12 +9,15 @@ export const leerSeccion = () => {
   return secciones.find((s) => s.id === id) ?? secciones[0]
 }
 
+/** Inicio muestra al personaje; las demás secciones se ven en la pantalla de su laptop. */
+export const enLaptop = (seccion) => seccion !== secciones[0]
+
 /**
  * La sección activa, que vive en la URL (#contact): funcionan "atrás" y los enlaces
  * directos. `mostrada` es la que está en pantalla: va un momento detrás de `actual`,
- * mientras sale la anterior. `alSalir` se llama justo antes de reemplazarla.
+ * mientras sale la anterior.
  */
-export function useSeccion({ alCambiar, alSalir }) {
+export function useSeccion() {
   const [actual, setActual] = useState(leerSeccion)
   const [mostrada, setMostrada] = useState(actual)
   const [sentido, setSentido] = useState(1)
@@ -24,61 +27,39 @@ export function useSeccion({ alCambiar, alSalir }) {
     if (seccion === actual) return
     setSentido(secciones.indexOf(seccion) > indice ? 1 : -1)
     setActual(seccion)
-    alCambiar(seccion)
   }
 
   // Al desplazarse se reemplaza la entrada del historial: "atrás" no recorre cada
   // sección por la que se pasó. Los enlaces del menú sí agregan una.
-  const mover = (paso) => {
+  // De lado solo se pasa entre las secciones de la laptop: no entra ni sale de ella.
+  const mover = (paso, deLado = false) => {
     const seccion = secciones[indice + paso]
-    if (!seccion) return
+    if (!seccion || (deLado && !(enLaptop(actual) && enLaptop(seccion)))) return
     window.history.replaceState(null, '', `#${seccion.id}`)
     mostrar(seccion)
   }
 
+  // Un solo registro: si se renovara en cada render, otro `hashchange` atendido antes
+  // (el que cierra el menú) lo quitaría a medio evento.
+  const alCambiarHash = useEffectEvent(() => mostrar(leerSeccion()))
   useEffect(() => {
-    const alCambiarHash = () => mostrar(leerSeccion())
-    window.addEventListener('hashchange', alCambiarHash)
-    return () => window.removeEventListener('hashchange', alCambiarHash)
-  })
+    const alCambiar = () => alCambiarHash()
+    window.addEventListener('hashchange', alCambiar)
+    return () => window.removeEventListener('hashchange', alCambiar)
+  }, [])
 
-  const reemplazar = useEffectEvent(() => {
-    alSalir()
-    setMostrada(actual)
-  })
-
-  useEffect(() => {
-    if (actual === mostrada) return undefined
-    const espera = setTimeout(() => reemplazar(), prefiereSinMovimiento() ? 0 : SALIDA)
-    return () => clearTimeout(espera)
-  }, [actual, mostrada])
-
-  return { actual, mostrada, sentido, indice, mover }
+  return { actual, mostrada, setMostrada, sentido, mover }
 }
 
 /**
- * En vertical el personaje cambia de tamaño y lugar según la sección:
- * va de uno a otro sin salto. `lugarRef` guarda dónde estaba antes del cambio.
+ * Reemplaza la sección mostrada: entre dos de la laptop, en cuanto sale la anterior; para
+ * ir a Inicio o venir de él, cuando la cámara llega a ese lado (`cerca`).
  */
-export function useTraslado(escenarioRef, lugarRef, mostrada) {
-  useLayoutEffect(() => {
-    const canvas = escenarioRef.current.querySelector('canvas')
-    const antes = lugarRef.current
-    const ahora = canvas.getBoundingClientRect()
-    if (!antes?.width || !ahora.width || prefiereSinMovimiento()) return undefined
-    const dx = antes.left - ahora.left
-    const dy = antes.top - ahora.top
-    if (Math.abs(dx) + Math.abs(dy) + Math.abs(antes.width - ahora.width) < 2) return undefined
-    const cambio = canvas.animate(
-      [
-        {
-          transformOrigin: '0 0',
-          transform: `translate(${dx}px, ${dy}px) scale(${antes.width / ahora.width})`,
-        },
-        { transformOrigin: '0 0', transform: 'none' },
-      ],
-      { duration: 620, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)' },
-    )
-    return () => cambio.cancel()
-  }, [escenarioRef, lugarRef, mostrada])
+export function useRelevo({ actual, mostrada, setMostrada, cerca }) {
+  useEffect(() => {
+    if (actual === mostrada || enLaptop(actual) !== cerca) return undefined
+    const directo = prefiereSinMovimiento() || !enLaptop(actual) || !enLaptop(mostrada)
+    const espera = setTimeout(() => setMostrada(actual), directo ? 0 : SALIDA)
+    return () => clearTimeout(espera)
+  }, [actual, mostrada, setMostrada, cerca])
 }

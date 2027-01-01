@@ -1,9 +1,8 @@
 import Trazo from '../componentes/Trazo.jsx'
 
-export default function SobreMi({ titulo, parrafos: [entrada, ...resto], enfoque, idiomas }) {
+export default function SobreMi({ parrafos: [entrada, ...resto], enfoque, idiomas }) {
   return (
     <>
-      <h1>{titulo}</h1>
       <p className="entrada">{entrada}</p>
       {resto.map((texto) => (
         <p key={texto}>{texto}</p>

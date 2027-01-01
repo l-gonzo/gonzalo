@@ -72,8 +72,20 @@ a {
   position: relative;
   height: 100dvh;
   overflow: hidden;
+  --barra: 68px;
+}
+
+/* Donde va el contenido. En Inicio, junto al personaje; en las demás secciones es la
+   pantalla de su laptop: personaje/camara.js la mueve con la cámara. */
+.monitor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   display: grid;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  padding-top: var(--barra);
+  transform-origin: 0 0;
+  pointer-events: none; /* deja tocar al personaje */
 }
 
 h1 {
@@ -105,30 +117,9 @@ h2 {
   .pantalla {
     --barra: 56px;
     --pie: 64px;
-    /* Alto que ocupa el contenido de cada sección; el resto es del personaje. */
-    --contenido: 18.5rem;
+    /* Alto que ocupa el contenido de Inicio; el resto es del personaje. */
+    --contenido: 19.75rem;
     --franja: calc(100dvh - var(--barra) - var(--pie) - var(--contenido));
-    display: block;
-  }
-
-  .pantalla[data-seccion='about'] {
-    --contenido: 23.4rem;
-  }
-
-  .pantalla[data-seccion='experience'] {
-    --contenido: 25rem;
-  }
-
-  .pantalla[data-seccion='projects'] {
-    --contenido: 20.2rem;
-  }
-
-  .pantalla[data-seccion='education'] {
-    --contenido: 19.2rem;
-  }
-
-  .pantalla[data-seccion='skills'] {
-    --contenido: 21.8rem;
   }
 }
 
@@ -141,55 +132,21 @@ h2 {
   .pantalla {
     --barra: 80px;
     --pie: 92px;
-    --contenido: 21rem;
-  }
-
-  .pantalla[data-seccion='about'],
-  .pantalla[data-seccion='experience'] {
-    --contenido: 27.6rem;
-  }
-
-  .pantalla[data-seccion='projects'] {
-    --contenido: 23.6rem;
-  }
-
-  .pantalla[data-seccion='education'] {
-    --contenido: 20.6rem;
-  }
-
-  .pantalla[data-seccion='skills'] {
-    --contenido: 26.6rem;
+    --contenido: 24rem;
   }
 }
 
 /* Teléfono alto */
 @media (max-width: 760px) and (min-height: 780px) {
   .pantalla {
-    --contenido: 20rem;
-  }
-
-  .pantalla[data-seccion='about'],
-  .pantalla[data-seccion='experience'] {
-    --contenido: 27.8rem;
-  }
-
-  .pantalla[data-seccion='projects'] {
-    --contenido: 24.4rem;
-  }
-
-  .pantalla[data-seccion='education'] {
-    --contenido: 21.2rem;
-  }
-
-  .pantalla[data-seccion='skills'] {
-    --contenido: 27rem;
+    --contenido: 22.25rem;
   }
 }
 
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .pantalla {
-    display: grid;
+    --barra: 50px;
   }
 
   h2 {
@@ -199,7 +156,7 @@ h2 {
 
 /* Teléfono en horizontal, angosto */
 @media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
-  .pantalla {
+  .monitor {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
 }

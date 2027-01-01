@@ -1,13 +1,20 @@
 /* Contenido */
 .panel {
-  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
+  pointer-events: auto;
   padding: 1rem 0 4.25rem var(--margen);
   overflow-y: auto; /* respaldo para ventanas muy bajas o zoom alto */
   scrollbar-width: thin;
   animation: entrar 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* La pantalla de la laptop es grande: el contenido también. */
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 481px) {
+  .panel:not(.panel--home) p {
+    font-size: clamp(1rem, min(1.4vw, 2.6vh), 1.5rem);
+  }
 }
 
 /* Entra desde el lado hacia el que se avanza y sale por el contrario. */
@@ -95,19 +102,6 @@
   margin-top: clamp(1.25rem, 4.5vh, 2.75rem);
 }
 
-.boton {
-  padding: 0.85rem 1.5rem;
-  border-radius: 6px;
-  background: var(--acento);
-  color: #1c1310;
-  font-size: 1.0625rem;
-  font-weight: 650;
-}
-
-.boton:hover {
-  background: #f6c0a5;
-}
-
 .enlace {
   padding-block: 0.75rem;
   font-size: 1.0625rem;
@@ -157,35 +151,29 @@
 
 /* Teléfono y tableta en vertical */
 @media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
-  .panel {
-    position: absolute;
-    inset: var(--barra) 0 var(--pie);
-    padding: calc(var(--franja) + 0.7rem) var(--margen) 0.4rem;
-    pointer-events: none; /* deja tocar al personaje */
+  .monitor {
+    display: block;
   }
 
-  .panel > * {
-    pointer-events: auto;
+  .panel--home {
+    position: absolute;
+    inset: var(--barra) 0 var(--pie);
+    padding: 0.7rem var(--margen) 0.4rem;
   }
 
   .panel h1 {
-    position: absolute;
-    top: max(1.75rem, var(--franja) * 0.17); /* las manos del personaje pasan por debajo */
-    left: var(--margen);
-    margin: 0;
-    translate: 0 -50%;
+    margin-bottom: clamp(1rem, 3dvh, 2.25rem);
     font-size: 2.25rem;
   }
 
-  [data-amplia='true'] .panel {
+  .panel--home {
     justify-content: flex-start;
-    padding-top: var(--franja);
+    padding: var(--franja) var(--margen) 0.4rem;
+    pointer-events: none; /* deja tocar al personaje */
   }
 
-  [data-amplia='true'] .panel h1 {
-    position: static;
-    margin-bottom: 0.9rem;
-    translate: none;
+  .panel--home > * {
+    pointer-events: auto;
   }
 }
 

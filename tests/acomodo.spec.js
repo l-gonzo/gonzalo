@@ -15,11 +15,29 @@ const problemas = () => {
   if (panel.scrollHeight > panel.clientHeight + 1) lista.push('scroll vertical')
   if (panel.scrollWidth > panel.clientWidth + 1) lista.push('scroll horizontal')
   if (document.documentElement.scrollWidth > window.innerWidth) lista.push('página ancha')
+  // Las esquinas de los controles no deben tapar el contenido.
+  const controles = [...document.querySelectorAll('.pausa, .idioma, .dock')].map((c) =>
+    c.getBoundingClientRect(),
+  )
+  const encima = (a, b) =>
+    a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+  for (const e of panel.querySelectorAll('h1, p, .logros [data-visible=true] li, .anios span, .fila, a')) {
+    const r = e.getBoundingClientRect()
+    if (r.width > 1 && getComputedStyle(e).visibility !== 'hidden' && controles.some((c) => encima(r, c)))
+      lista.push(`bajo los controles: ${e.textContent.slice(0, 30)}`)
+  }
+  const barra = document.querySelector('.sistema')
+  if (barra) {
+    // Su fondo sobresale a propósito; lo que contiene, no.
+    const cajas = [...barra.children].map((e) => e.getBoundingClientRect())
+    if (cajas.some((r, i) => r.right > window.innerWidth || (i && r.left < cajas[i - 1].right)))
+      lista.push('barra de sistema encimada')
+  }
   for (const e of panel.querySelectorAll('h1, h2, p, li, a, button, strong')) {
     const { visibility, position } = getComputedStyle(e)
     const r = e.getBoundingClientRect()
     if (visibility === 'hidden' || position === 'absolute' || r.width <= 1) continue
-    if (r.left < caja.left - 1 || r.right > window.innerWidth + 1 || r.bottom > window.innerHeight)
+    if (r.left < caja.left - 1 || r.right > caja.right + 1 || r.bottom > caja.bottom + 1)
       lista.push(`se sale: ${e.textContent.slice(0, 30)}`)
   }
   return lista

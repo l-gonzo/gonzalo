@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useCursor } from './cursor.js'
 import { ORILLA } from './lienzo.js'
 import { crearMemoria, iniciarMotor } from './motor.js'
@@ -29,7 +29,8 @@ function useAnchoFisico(canvasRef, maximo) {
  * Personaje en un <canvas>: respira en reposo y, cuando recibe una `peticion`
  * ({ nombre }), hace ese movimiento una vez y vuelve al reposo. Entre un
  * movimiento y otro, voltea para seguir el cursor (`mirada`). `proximos` son los
- * movimientos que conviene ir descargando.
+ * movimientos que conviene ir descargando. `poseRef` lo lleva a la pose base para que
+ * empiece la transición (camara.js) y `alCargar` avisa que el reposo ya está completo.
  *
  * Cada frame se decodifica fuera del hilo principal y el canvas lo reescala al
  * número de píxeles físicos que ocupa en pantalla, así se ve nítido en cualquier
@@ -41,6 +42,7 @@ function useAnchoFisico(canvasRef, maximo) {
  */
 export default function AnimacionFrames({
   total, fps, ancho, alto, clips, mirada, peticion, proximos, reproduciendo, descripcion,
+  poseRef, alCargar,
 }) {
   const canvasRef = useRef(null)
   const memoriaRef = useRef(null)
@@ -51,11 +53,18 @@ export default function AnimacionFrames({
     total, clips, mirada, peticion, proximos, reproduciendo, hayCursor, memoriaRef,
   })
 
+  const completo = reposo.length === total
+  const avisar = useEffectEvent(() => alCargar())
+  useEffect(() => {
+    if (completo) avisar()
+  }, [completo])
+
   useEffect(() => {
     if (!reposo.length || !anchoFisico) return undefined
     return iniciarMotor({
       canvas: canvasRef.current,
       memoria: memoriaRef.current,
+      pose: poseRef.current,
       tamano: { ancho: anchoFisico, alto: Math.round((anchoFisico * alto) / ancho) },
       reposo,
       biblioteca,
@@ -64,7 +73,7 @@ export default function AnimacionFrames({
       fps,
       reproduciendo,
     })
-  }, [reposo, biblioteca, anchoFisico, reproduciendo, fps, ancho, alto, clips, mirada])
+  }, [reposo, biblioteca, anchoFisico, reproduciendo, fps, ancho, alto, clips, mirada, poseRef])
 
   return (
     <canvas

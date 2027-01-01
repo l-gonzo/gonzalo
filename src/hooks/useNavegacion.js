@@ -5,6 +5,7 @@ const PAUSA = 160 // ms sin eventos: puede ser otro gesto, si no viene perdiendo
 const FIN = 500 // ms sin eventos: el gesto anterior ya terminó, con todo e inercia
 const ESPERA = 700 // ms mínimos entre secciones si se gira la rueda sin parar
 const DEDO = 50 // px que debe recorrer el dedo
+const ORILLA = 24 // px a los lados donde el teléfono usa el gesto de "atrás"
 
 const TECLAS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }
 
@@ -48,15 +49,15 @@ function crearRueda() {
 }
 
 // La página no se desplaza: rueda, trackpad, dedo y teclado cambian de sección,
-// una por gesto. `mover` recibe 1 (siguiente) o -1 (anterior).
-export default function useNavegacion(mover, activa) {
+// una por gesto. El dedo, hacia arriba o hacia la izquierda avanza. `mover` recibe 1
+// (siguiente) o -1 (anterior) y si el gesto fue de lado.
+export default function useNavegacion(mover) {
   const moverRef = useRef(mover)
   useEffect(() => {
     moverRef.current = mover
   })
 
   useEffect(() => {
-    if (!activa) return
     // En ventanas muy bajas el panel sí se desplaza: primero se recorre completo.
     const panelSeMueve = (sentido) => {
       const panel = document.querySelector('.panel')
@@ -94,10 +95,12 @@ export default function useNavegacion(mover, activa) {
       const dx = toque.x - e.changedTouches[0].clientX
       const dy = toque.y - e.changedTouches[0].clientY
       const ocupado = dy > 0 ? toque.abajo : toque.arriba
+      const enOrilla = toque.x < ORILLA || toque.x > window.innerWidth - ORILLA
       toque = null
-      if (!ocupado && Math.abs(dy) > DEDO && Math.abs(dy) > Math.abs(dx) * 1.5) {
-        moverRef.current(Math.sign(dy))
-      }
+      // En diagonal no se sabe qué se quiso hacer: no cambia.
+      const gesto = (largo, otro) => Math.abs(largo) > DEDO && Math.abs(largo) > Math.abs(otro) * 1.5
+      if (gesto(dy, dx) && !ocupado) moverRef.current(Math.sign(dy))
+      else if (gesto(dx, dy) && !enOrilla) moverRef.current(Math.sign(dx), true)
     }
 
     const alTeclear = (e) => {
@@ -117,5 +120,5 @@ export default function useNavegacion(mover, activa) {
       toque = null
       window.removeEventListener('keydown', alTeclear)
     }
-  }, [activa])
+  }, [])
 }

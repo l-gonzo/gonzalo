@@ -1,8 +1,9 @@
 import { readdirSync } from 'node:fs'
 import clips from '../src/personaje/datos/clips.json' with { type: 'json' }
 import frames from '../src/personaje/datos/frames.json' with { type: 'json' }
+import transicion from '../src/personaje/datos/transicion.json' with { type: 'json' }
 import mirada from '../src/personaje/datos/mirada.json' with { type: 'json' }
-import { abrir, espiarFrames, expect, ir, test } from './ayuda.js'
+import { abrir, espiarFrames, expect, test } from './ayuda.js'
 
 const ultimo = (page) => page.evaluate(() => window.__vistos.at(-1) ?? '')
 const vio = (page, nombre) =>
@@ -40,23 +41,20 @@ test('los archivos coinciden con los totales anotados', () => {
     readdirSync(`public/${carpeta}`).filter((f) => f.startsWith('frame_')).length
   for (const base of ['', 'ligera/']) {
     expect(contar(`${base}frames`)).toBe(frames.total)
-    for (const [nombre, { total }] of Object.entries({ ...clips, mirada })) {
+    for (const [nombre, { total }] of Object.entries({ ...clips, mirada, transicion })) {
       expect(contar(`${base}clips/${nombre}`), base + nombre).toBe(total)
     }
   }
 })
 
-test('descarga solo lo de la sección actual y la siguiente', async ({ page }) => {
+test('descarga solo lo que se va a ver', async ({ page }) => {
   const pedidos = anotarDescargas(page)
   await abrir(page)
   await expect.poll(() => [...pedidos].sort()).toEqual([
-    'clips/asentir', 'clips/mirada', 'clips/saludo', 'frames',
+    'clips/mirada', 'clips/saludo', 'clips/transicion', 'frames',
   ])
   await page.waitForTimeout(2000)
   expect(pedidos.size).toBe(4)
-  await ir(page, 'education')
-  await expect.poll(() => pedidos.has('clips/lentes') && pedidos.has('clips/senalar')).toBe(true)
-  expect(pedidos.has('clips/teclear')).toBe(false)
 })
 
 test.describe('teléfono', () => {
@@ -69,37 +67,11 @@ test.describe('teléfono', () => {
     await vio(page, 'saludo')
     await page.waitForTimeout(1500)
     expect([...pedidos].sort()).toEqual([
-      'ligera/clips/asentir', 'ligera/clips/saludo', 'ligera/frames',
+      'ligera/clips/saludo', 'ligera/clips/transicion', 'ligera/frames',
     ])
     await page.locator('.tocar').tap()
     await vio(page, 'pulgar')
   })
-})
-
-for (const [acomodo, width, height, gesto, otro] of [
-  ['al lado en computadora', 1440, 810, 'senalar', 'senalarAbajo'],
-  ['abajo en tableta vertical', 820, 1180, 'senalarAbajo', 'senalar'],
-  ['abajo en teléfono', 390, 844, 'senalarAbajo', 'senalar'],
-]) {
-  test(`en habilidades señala el texto: ${acomodo}`, async ({ page }) => {
-    await page.setViewportSize({ width, height })
-    const pedidos = anotarDescargas(page)
-    await espiarFrames(page)
-    await abrir(page, 'skills')
-    await vio(page, gesto)
-    expect([...pedidos].some((carpeta) => carpeta.endsWith(`/${otro}`))).toBe(false)
-  })
-}
-
-test('hace el movimiento de cada sección sin interrumpirlo', async ({ page }) => {
-  await espiarFrames(page)
-  await abrir(page, 'about')
-  await vio(page, 'asentir')
-  await ir(page, 'experience')
-  await vio(page, 'teclear')
-  const vistos = await page.evaluate(() => window.__vistos)
-  const asentir = vistos.filter((v) => v.startsWith('asentir/')).map((v) => Number(v.split('/')[1]))
-  expect(Math.max(...asentir)).toBeGreaterThan(clips.asentir.total - 3)
 })
 
 test('sigue el cursor aunque se haya quedado quieto durante un gesto', async ({ page }) => {
@@ -134,12 +106,11 @@ test('la pausa congela al personaje y no repite el gesto al reanudar', async ({ 
   await expect(page.locator('.tocar')).toBeDisabled()
   await page.waitForTimeout(300)
   const antes = await page.evaluate(() => window.__vistos.length)
-  await ir(page, 'contact')
   await page.waitForTimeout(800)
   expect(await page.evaluate(() => window.__vistos.length)).toBe(antes)
   await page.locator('.pausa').click()
   await page.waitForTimeout(1500)
-  const vistos = await page.evaluate(() => window.__vistos)
-  expect(vistos.length).toBeGreaterThan(antes)
-  expect(vistos.some((v) => v.startsWith('pulgar/'))).toBe(false)
+  const nuevos = await page.evaluate((n) => window.__vistos.slice(n), antes)
+  expect(nuevos.length).toBeGreaterThan(0)
+  expect(nuevos.some((v) => v === 'saludo/1')).toBe(false)
 })

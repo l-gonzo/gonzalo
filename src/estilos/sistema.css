@@ -1,0 +1,323 @@
+/* El sistema de la laptop: barra arriba, ventana (ventana.css) y dock abajo, de
+   vidrio sobre el negro de Inicio. Un solo tono; el durazno es solo para lo activo. */
+.pantalla {
+  --sistema: 38px;
+  --dock: 82px; /* alto que ocupa el dock, con su aire */
+  --dock-lado: 0px; /* solo en teléfono en horizontal, donde va a la izquierda */
+  /* Lo que la pantalla de la laptop (1.55:1, ver encuadre.js) sobresale de la ventana del
+     navegador: el fondo la llena mientras se acerca la cámara. */
+  --sobra-x: min(0px, (100vw - 155dvh) / 2);
+  --sobra-y: min(0px, (100dvh - 100vw / 1.55) / 2);
+}
+
+.sistema {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--sistema);
+  padding-inline: 1.1rem;
+}
+
+.marca {
+  margin-right: auto;
+  font-family: 'Allura', cursive;
+  font-size: 1.7rem;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+.sistema .pausa {
+  position: static;
+  width: 32px;
+  height: 32px;
+  border-color: transparent;
+  background: none;
+}
+
+.sistema .pausa:hover {
+  background: rgb(255 255 255 / 0.09);
+}
+
+.sistema .idioma {
+  --lado: 32px;
+  position: relative;
+  inset: auto;
+  padding: 4px;
+  font-size: 13px;
+}
+
+.reloj {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reloj span {
+  margin-right: 0.5rem;
+  color: var(--suave);
+  font-weight: 500;
+}
+
+/* Cada pieza es siempre una capa ya dibujada, que la cámara solo transforma: si se volviera
+   capa al empezar a moverse, habría que dibujarlas todas en ese momento. */
+[data-vista='laptop'] [data-laptop] {
+  will-change: transform, opacity;
+}
+
+/* En la laptop, los controles también son de vidrio. */
+:is(.sistema, .ventana) {
+  --suave: #b9bfca;
+  --borde: rgb(255 255 255 / 0.2);
+  --linea: rgb(255 255 255 / 0.1);
+  --pizarra: rgb(255 255 255 / 0.13);
+  --relieve: rgb(255 255 255 / 0.06);
+}
+
+.sistema .idioma {
+  background: none;
+}
+
+/* Dock */
+.dock {
+  --app: 46px;
+  position: absolute;
+  inset: auto 0 8px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  width: max-content;
+  height: calc(var(--app) + 20px);
+  margin-inline: auto;
+  padding: 0 11px 10px;
+  border-radius: 22px;
+}
+
+/* Su fondo se ensancha cuando crecen los íconos (Dock.jsx). Es menos transparente que la
+   ventana, que puede quedar detrás. */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(rgb(44 49 58 / 0.9), rgb(30 34 41 / 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 16px 40px rgb(0 0 0 / 0.4);
+  scale: var(--ensanche, 1) 1;
+  transition: scale 0.14s ease-out;
+}
+
+.dock a {
+  position: relative;
+  color: var(--suave);
+  transition: translate 0.14s ease-out;
+}
+
+.dock a:hover {
+  color: var(--texto);
+}
+
+.dock [aria-current] {
+  color: var(--acento);
+}
+
+.dock a:focus-visible {
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.dock i {
+  display: grid;
+  place-items: center;
+  width: var(--app);
+  height: var(--app);
+  transform-origin: 50% 100%;
+  transition: scale 0.14s ease-out;
+}
+
+.dock a:active i {
+  opacity: 0.6;
+}
+
+/* La abierta */
+.dock [aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--acento);
+}
+
+/* El nombre, al señalarla */
+.dock span {
+  position: absolute;
+  bottom: calc(100% + 32px); /* libra el ícono ya crecido */
+  left: 50%;
+  padding: 5px 12px;
+  border-radius: 9px;
+  background: #2a2f38;
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  translate: -50% 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.12s,
+    translate 0.12s;
+}
+
+.dock a:is(:hover, :focus-visible) span {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+.simbolo {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ventana del navegador baja */
+@media (max-height: 700px) and (min-height: 481px) and (min-width: 761px) {
+  .pantalla {
+    --dock: 66px;
+  }
+
+  .dock {
+    --app: 42px;
+    bottom: 5px;
+    height: calc(var(--app) + 16px);
+    padding-bottom: 8px;
+  }
+
+  .dock [aria-current]::after {
+    bottom: -6px;
+  }
+}
+
+/* Tableta en vertical */
+@media (orientation: portrait) and (min-width: 761px) {
+  .pantalla {
+    --sistema: 50px;
+    --dock: 96px;
+  }
+
+  .sistema .pausa {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sistema .idioma {
+    --lado: 40px;
+    font-size: 15px;
+  }
+
+  .dock {
+    --app: 60px;
+    gap: 16px;
+  }
+}
+
+/* Teléfono: el dock ocupa el ancho */
+@media (max-width: 760px) and (min-height: 481px) {
+  .pantalla {
+    --sistema: 48px;
+    --dock: 68px;
+  }
+
+  .sistema {
+    gap: 0.25rem;
+    padding-inline: 0.9rem;
+  }
+
+  .sistema .pausa {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sistema .idioma {
+    --lado: 36px;
+  }
+
+  .marca {
+    font-size: 1.6rem;
+  }
+
+  .reloj {
+    margin-left: 0.3rem;
+  }
+
+  .reloj span {
+    display: none;
+  }
+
+  .dock {
+    --app: min(44px, (100vw - 62px) / 7);
+    bottom: 6px;
+    gap: min(6px, 1.5vw);
+    height: 62px;
+    padding: 0 8px 10px;
+  }
+}
+
+/* Teléfono en horizontal: el dock, a la izquierda */
+@media (max-height: 480px) and (orientation: landscape) {
+  .pantalla {
+    --sistema: 38px;
+    --dock: 6px;
+    --dock-lado: 60px;
+  }
+
+  .marca {
+    font-size: 1.45rem;
+    line-height: 36px;
+  }
+
+  .sistema .pausa {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dock {
+    --app: min(38px, (100dvh - 84px) / 7);
+    inset: calc(var(--sistema) + 6px) auto 6px 6px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    width: 50px;
+    height: auto;
+    margin: 0;
+    padding: 4px 0;
+    border-radius: 16px;
+  }
+
+  .dock [aria-current]::after {
+    bottom: calc(50% - 2px);
+    left: -2px;
+  }
+
+  .dock span {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + 12px);
+    translate: 0 -50% !important;
+  }
+}

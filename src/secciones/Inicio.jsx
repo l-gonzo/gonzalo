@@ -36,6 +36,33 @@ function Roles({ roles, animado }) {
   )
 }
 
+// La entrada a la laptop: una tecla Enter. La del teclado hace lo mismo, salvo que haya un
+// botón o enlace enfocado, que es lo que entonces debe activar.
+function Entrar({ texto }) {
+  useEffect(() => {
+    const alTeclear = (e) => {
+      if (e.key !== 'Enter' || e.repeat || e.target.closest?.('a, button')) return
+      window.location.hash = 'about'
+    }
+    window.addEventListener('keydown', alTeclear)
+    return () => window.removeEventListener('keydown', alTeclear)
+  }, [])
+
+  return (
+    <a className="entrar" href="#about" aria-keyshortcuts="Enter">
+      <kbd aria-hidden="true">
+        <span>
+          enter
+          <svg viewBox="0 0 24 24">
+            <path d="M19 6v5.5a2.5 2.5 0 0 1-2.5 2.5H5M9 9.5 4.5 14 9 18.5" />
+          </svg>
+        </span>
+      </kbd>
+      {texto}
+    </a>
+  )
+}
+
 export default function Inicio({ saludo, nombre, roles, principales, interfaz, animado }) {
   return (
     <>
@@ -43,11 +70,9 @@ export default function Inicio({ saludo, nombre, roles, principales, interfaz, a
       <h1>{nombre}</h1>
       <Roles roles={roles} animado={animado} />
       <div className="acciones">
-        <a className="boton" href="#contact">
+        <Entrar texto={interfaz.verPortafolio} />
+        <a className="enlace" href="#contact">
           {interfaz.contactame}
-        </a>
-        <a className="enlace" href="#experience">
-          {interfaz.verExperiencia}
         </a>
       </div>
       <Tecnologias lista={principales} />

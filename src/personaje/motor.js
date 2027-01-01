@@ -1,4 +1,4 @@
-import { enPoseBase, girar, recorrer } from './avance.js'
+import { enPoseBase, girar, irAPose, recorrer } from './avance.js'
 import { giroHacia } from './cursor.js'
 import { crearLienzo } from './lienzo.js'
 import { MIRADA, REPOSO, crearPista } from './pista.js'
@@ -17,10 +17,11 @@ export const crearMemoria = () => ({
 
 /**
  * Elige qué movimiento toca, lo avanza y lo dibuja en cada cuadro. Si no se
- * `reproduce`, dibuja el frame actual y se detiene. Devuelve la función que lo apaga.
+ * `reproduce`, dibuja el frame actual y se detiene. Con `pose.posar` va a la pose base y
+ * espera ahí. Devuelve la función que lo apaga.
  */
 export function iniciarMotor({
-  canvas, memoria, reposo, biblioteca, clips, mirada, fps, tamano, reproduciendo,
+  canvas, memoria, pose, reposo, biblioteca, clips, mirada, fps, tamano, reproduciendo,
 }) {
   const lienzo = crearLienzo(canvas, tamano)
   const animar = reproduciendo && reposo.length > 1
@@ -136,10 +137,17 @@ export function iniciarMotor({
     memoria.posicion = pista.posicion
   }
 
+  const posar = (segundos) => {
+    pose.lista = irAPose(pista, mirada.centro, fps * segundos, segundos)
+    memoria.nombre = pista.nombre
+    memoria.posicion = pista.posicion
+  }
+
   const animarCuadro = (ahora) => {
+    if (pose.posar) memoria.pendiente = null
     const activo = cursorActivo(ahora)
     const objetivo = activo ? giroHacia(memoria.cursor.x, canvas, mirada) : mirada.centro
-    const sigue = planear(objetivo, activo, ahora)
+    const sigue = pose.posar ? null : planear(objetivo, activo, ahora)
     const mirando = pista.nombre === MIRADA
     const paso = pasoActual()
     pedirAlrededor(paso)
@@ -151,7 +159,9 @@ export function iniciarMotor({
       pintar(visible, delta)
       soltarLejanos(paso)
       // El tope evita un brinco al volver de otra pestaña.
-      avanzar(Math.min(delta, 1000 / fps) / 1000, objetivo, sigue)
+      const segundos = Math.min(delta, 1000 / fps) / 1000
+      if (pose.posar) posar(segundos)
+      else avanzar(segundos, objetivo, sigue)
     }
     anterior = ahora
     raf = requestAnimationFrame(animarCuadro)

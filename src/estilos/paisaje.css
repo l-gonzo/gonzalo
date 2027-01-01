@@ -1,0 +1,12 @@
+/* Fondo de la laptop: el negro de Inicio con dos luces muy tenues, la azul del cuarto del
+   personaje y una cálida. Son lo que se ve a través del vidrio. */
+.paisaje {
+  position: absolute;
+  inset: var(--sobra-y) var(--sobra-x); /* llena la pantalla de la laptop */
+  z-index: 1;
+  background:
+    radial-gradient(58% 62% at 80% 6%, rgb(84 108 148 / 0.42), rgb(70 88 120 / 0.13) 55%, transparent),
+    radial-gradient(46% 52% at 10% 100%, rgb(237 169 136 / 0.15), rgb(237 169 136 / 0.04) 55%, transparent),
+    var(--fondo);
+  pointer-events: none;
+}

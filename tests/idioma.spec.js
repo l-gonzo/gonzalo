@@ -22,8 +22,8 @@ for (const locale of ['es-MX', 'fr-FR']) {
 }
 
 test('las secciones van en inglés en la URL', async ({ page }) => {
-  await page.goto('/')
-  const enlaces = await page.locator('.menu a').evaluateAll((a) => a.map((e) => e.hash.slice(1)))
+  await page.goto('/#about')
+  const enlaces = await page.locator('.dock a').evaluateAll((a) => a.map((e) => e.hash.slice(1)))
   expect(enlaces).toEqual(SECCIONES)
 })
 

@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
-import Barra from './componentes/Barra.jsx'
+import { useEffect, useState } from 'react'
 import Controles from './componentes/Controles.jsx'
+import Cursor from './componentes/Cursor.jsx'
+import Dock from './componentes/Dock.jsx'
+import Laptop from './componentes/Laptop.jsx'
+import Sistema from './componentes/Sistema.jsx'
+import Ventana from './componentes/Ventana.jsx'
+import useCamara, { useCapasLibres } from './hooks/useCamara.js'
 import useNavegacion from './hooks/useNavegacion.js'
 import usePersonaje from './hooks/usePersonaje.js'
-import { leerSeccion, useSeccion, useTraslado } from './hooks/useSeccion.js'
+import { enLaptop, useRelevo, useSeccion } from './hooks/useSeccion.js'
 import { prefiereSinMovimiento } from './pantalla.js'
 import { guardarIdioma, leerIdioma } from './perfil/idioma.js'
 import { perfiles } from './perfil/index.js'
@@ -13,28 +18,30 @@ import frames from './personaje/datos/frames.json'
 import mirada from './personaje/datos/mirada.json'
 import { medidas } from './personaje/version.js'
 
-// En vertical, estas secciones llevan al personaje al centro y el título debajo; en las
-// demás, el título va a su lado.
-const AMPLIAS = ['home', 'contact']
-
 export default function App() {
-  const [abierto, setAbierto] = useState(false)
+  const [minima, setMinima] = useState(false) // la ventana, guardada en el dock
   const [idioma, setIdioma] = useState(leerIdioma)
   const [reproduciendo, setReproduciendo] = useState(() => !prefiereSinMovimiento())
-  const escenarioRef = useRef(null)
-  const lugarRef = useRef(null)
-  const personaje = usePersonaje(leerSeccion().id)
-  const { actual, mostrada, sentido, indice, mover } = useSeccion({
-    alCambiar: personaje.abrirSeccion,
-    alSalir: () => {
-      lugarRef.current = escenarioRef.current.querySelector('canvas').getBoundingClientRect()
-    },
+  const [cargada, setCargada] = useState(false) // el reposo del personaje
+  const { actual, mostrada, setMostrada, sentido, mover } = useSeccion()
+  const adentro = enLaptop(actual)
+  const animar = reproduciendo && !prefiereSinMovimiento()
+  const personaje = usePersonaje(!adentro)
+  const { cerca, canvasRef, poseRef } = useCamara({
+    adentro,
+    animar,
+    cargada,
+    alVolver: personaje.saludar,
   })
+  // De regreso a Inicio el contenido no se desvanece: se aleja junto con la laptop.
+  const sale = actual !== mostrada && (adentro || !animar)
+  const dentro = enLaptop(mostrada)
   const perfil = perfiles[idioma]
   const { interfaz } = perfil
 
-  useNavegacion(mover, !abierto)
-  useTraslado(escenarioRef, lugarRef, mostrada)
+  useNavegacion(mover)
+  useRelevo({ actual, mostrada, setMostrada, cerca })
+  useCapasLibres(!dentro && !cerca)
 
   useEffect(() => {
     document.documentElement.lang = idioma
@@ -46,32 +53,63 @@ export default function App() {
     guardarIdioma(otro)
   }
 
+  const controles = (
+    <Controles
+      interfaz={interfaz}
+      idioma={idioma}
+      cambiarIdioma={cambiarIdioma}
+      reproduciendo={reproduciendo}
+      alternar={() => setReproduciendo((valor) => !valor)}
+    />
+  )
+  const panel = (
+    <main
+      key={mostrada.id}
+      className={`panel panel--${mostrada.id}`}
+      data-sale={sale}
+    >
+      {mostrada.contenido({ ...perfil, animado: reproduciendo })}
+    </main>
+  )
+
   return (
     <div
       className="pantalla"
       data-seccion={mostrada.id}
-      data-amplia={AMPLIAS.includes(mostrada.id)}
+      style={{ '--sentido': sentido }}
+      data-vista={cerca ? 'laptop' : 'personaje'}
     >
-      <Barra
-        perfil={perfil}
-        idioma={idioma}
-        actual={actual}
-        abierto={abierto}
-        setAbierto={setAbierto}
-        cambiarIdioma={cambiarIdioma}
-      />
+      {dentro ? (
+        <>
+          <div className="paisaje" data-laptop />
+          <Sistema perfil={perfil} idioma={idioma}>
+            {controles}
+          </Sistema>
+        </>
+      ) : (
+        controles
+      )}
 
-      <main
-        key={mostrada.id}
-        className={`panel panel--${mostrada.id}`}
-        style={{ '--sentido': sentido }}
-        data-sale={actual !== mostrada}
-        inert={abierto}
-      >
-        {mostrada.contenido({ ...perfil, animado: reproduciendo })}
-      </main>
+      <div className="monitor" data-laptop>
+        {dentro ? (
+          <Ventana
+            key={mostrada.id}
+            titulo={mostrada.nombre(perfil)}
+            interfaz={interfaz}
+            sale={sale}
+            minima={minima}
+            setMinima={setMinima}
+          >
+            {panel}
+          </Ventana>
+        ) : (
+          panel
+        )}
+      </div>
 
-      <div className="escenario" ref={escenarioRef} inert={abierto}>
+      {dentro && <Dock perfil={perfil} actual={actual} alElegir={() => setMinima(false)} />}
+
+      <div className="escenario" inert={cerca}>
         <AnimacionFrames
           {...frames}
           {...medidas}
@@ -79,7 +117,9 @@ export default function App() {
           mirada={mirada}
           peticion={personaje.peticion}
           proximos={personaje.proximos}
-          reproduciendo={reproduciendo}
+          reproduciendo={reproduciendo && !cerca}
+          poseRef={poseRef}
+          alCargar={() => setCargada(true)}
           descripcion={interfaz.personaje}
         />
         <button
@@ -90,18 +130,12 @@ export default function App() {
           onPointerEnter={personaje.acercarse}
           onClick={personaje.tocar}
         />
+        <Laptop texto={interfaz.abrirLaptop} abierta={adentro} cerca={cerca} />
       </div>
 
       <div className="fundido" aria-hidden="true" />
-
-      <Controles
-        perfil={perfil}
-        indice={indice}
-        reproduciendo={reproduciendo}
-        alternar={() => setReproduciendo((valor) => !valor)}
-        avanzar={() => mover(1)}
-        inert={abierto}
-      />
+      <canvas className="camara" ref={canvasRef} aria-hidden="true" />
+      {!dentro && <Cursor />}
     </div>
   )
 }

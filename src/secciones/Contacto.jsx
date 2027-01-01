@@ -1,12 +1,11 @@
 import Icono from '../componentes/Icono.jsx'
 
-export default function Contacto({ titulo, texto, etiquetaCorreo, correo, enlaces }) {
+export default function Contacto({ texto, etiquetaCorreo, correo, enlaces, marca }) {
   const todos = correo
     ? [{ etiqueta: etiquetaCorreo, texto: correo, url: `mailto:${correo}` }, ...enlaces]
     : enlaces
   return (
     <>
-      <h1>{titulo}</h1>
       <p className="entrada">{texto}</p>
       <ul className="contactos">
         {todos.map(({ etiqueta, texto: visible, url, icono }) => (
@@ -19,6 +18,9 @@ export default function Contacto({ titulo, texto, etiquetaCorreo, correo, enlace
           </li>
         ))}
       </ul>
+      <small className="derechos">
+        © {new Date().getFullYear()} {marca}
+      </small>
     </>
   )
 }

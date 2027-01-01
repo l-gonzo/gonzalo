@@ -12,11 +12,12 @@ https://l-gonzo.github.io/ (`.github/workflows/pages.yml`).
 
 - Textos: `src/perfil/es.js` y `src/perfil/en.js`; enlaces y tecnologías: `src/perfil/comun.js`
 - Secciones y orden del menú: `src/secciones`
-- Barra, controles, pantalla de carga e íconos: `src/componentes`
+- Sistema de la laptop (barra, ventana y dock), controles, pantalla de carga e íconos: `src/componentes`
 - Animación: `src/personaje`
 - Estilos: `src/estilos`
 - Frames en reposo (1920x1440): `public/frames`
-- Movimientos: `public/clips`; qué hace en cada sección: `GESTOS` en `src/hooks/usePersonaje.js`
+- Movimientos: `public/clips`; cuáles hace: `src/hooks/usePersonaje.js`
+- Transición a la laptop: `public/clips/transicion` y `src/personaje/camara.js`; se crea con `npm run transicion -- entrar.mp4 salir.mp4`
 - Copia reducida para teléfonos: `public/ligera`
 
 ## Revisión
@@ -51,4 +52,4 @@ npm run frames -- mi-video.mp4
 
 Este comando reemplaza los frames incluidos y conserva la resolución del video, sin ampliarla.
 
-Después de cambiar frames o movimientos, ejecuta `npm run ligera` para rehacer la copia de teléfonos.
+Después de cambiar frames, movimientos o la transición, ejecuta `npm run ligera` para rehacer la copia de teléfonos.

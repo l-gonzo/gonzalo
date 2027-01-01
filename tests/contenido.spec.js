@@ -29,7 +29,7 @@ test('Habilidades marca las tecnologías de cada una', async ({ page }) => {
   await expect(activas).toHaveCount(0)
   await page.locator('.mural-tecnologias li').first().hover()
   await expect(activas.first()).toBeVisible()
-  await page.mouse.move(1300, 300)
+  await page.mouse.move(1420, 780)
   await expect(activas).toHaveCount(0)
 })
 

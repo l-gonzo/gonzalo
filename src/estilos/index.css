@@ -1,5 +1,6 @@
 /* El orden importa: lo general va antes que cada sección. */
 @import './base.css';
+@import './paisaje.css';
 @import './panel.css';
 @import './figuras.css';
 @import './inicio.css';
@@ -8,6 +9,8 @@
 @import './proyectos.css';
 @import './habilidades.css';
 @import './contacto.css';
-@import './barra.css';
 @import './personaje.css';
+@import './laptop.css';
 @import './controles.css';
+@import './sistema.css';
+@import './ventana.css';

@@ -5,6 +5,8 @@ import { MIRADA, REPOSO } from './pista.js'
 const PRISA = 1.35
 const PRISA_REPOSO = 2 // del reposo a un movimiento pedido (clic o sección)
 
+const PRISA_SALIDA = 3.2 // para que empiece la transición a la laptop
+
 const RESPUESTA = 0.26 // segundos que tarda el giro; más alto, más lento y suave
 const VELOCIDAD = 130 // máximo de frames por segundo al girar
 
@@ -43,4 +45,21 @@ export function recorrer(pista, sigue, frames, segundos) {
   pista.ritmo += (ritmoDe(pista, sigue) - pista.ritmo) * (1 - Math.exp(-segundos / 0.09))
   pista.posicion += pista.ritmo * frames
   if (pista.nombre !== REPOSO) pista.posicion = Math.min(pista.ultimo, pista.posicion)
+}
+
+/**
+ * Lleva la pista a la pose base por el camino más corto, sin cortarla, y la deja ahí.
+ * Devuelve si ya llegó.
+ */
+export function irAPose(pista, centro, frames, segundos) {
+  if (pista.nombre === MIRADA) {
+    girar(pista, centro, segundos)
+    return enPoseBase(pista, centro)
+  }
+  const { posicion, ultimo } = pista
+  const falta =
+    pista.nombre === REPOSO ? pista.haciaPoseBase() : posicion < ultimo / 2 ? -posicion : ultimo - posicion
+  pista.ritmo = limitar(falta / 2, -PRISA_SALIDA, PRISA_SALIDA)
+  pista.posicion += pista.ritmo * frames
+  return Math.abs(falta) < 1.5
 }

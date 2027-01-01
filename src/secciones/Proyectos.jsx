@@ -3,11 +3,10 @@ import Figura from '../componentes/Figura.jsx'
 import Icono from '../componentes/Icono.jsx'
 
 // Un proyecto abierto a la vez. La ilustración se dibuja de nuevo cada vez que se abre.
-export default function Proyectos({ titulo, lista }) {
+export default function Proyectos({ lista }) {
   const [abierto, setAbierto] = useState(0)
   return (
     <>
-      <h1>{titulo}</h1>
       <ul className="proyectos">
         {lista.map((item, i) => (
           <li key={item.figura} data-abierto={i === abierto}>

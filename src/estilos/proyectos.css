@@ -1,11 +1,10 @@
 /* Proyectos: los nombres en grande y uno abierto a la vez */
 .proyectos {
-  --dibujo: clamp(10rem, 19vw, 18rem);
-  max-width: 42rem;
+  --dibujo: clamp(10rem, min(28vw, 45vh), 28rem);
 }
 
 .proyectos h2 {
-  font-size: clamp(1.25rem, min(2.1vw, 4.2vh), 2rem);
+  font-size: clamp(1.25rem, min(2.8vw, 5vh), 2.6rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -15,7 +14,7 @@
   padding: clamp(0.4rem, 1.4vh, 0.8rem) 0;
   border: 0;
   background: none;
-  color: #7f8898;
+  color: #bcc3d9;
   font: inherit;
   letter-spacing: inherit;
   text-align: left;
@@ -50,7 +49,7 @@
   display: grid;
   grid-template-columns: var(--dibujo) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: clamp(1rem, 4vw, 4rem);
   min-height: 0;
   overflow: hidden;
 }
@@ -86,13 +85,6 @@
 
 .ficha a:focus-visible {
   outline-offset: -2px;
-}
-
-/* Teléfono y tableta en vertical */
-@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
-  .proyectos {
-    max-width: none;
-  }
 }
 
 /* Tableta en vertical */

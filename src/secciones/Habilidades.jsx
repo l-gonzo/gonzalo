@@ -30,7 +30,7 @@ function Fila({ children }) {
 
 // Un mural: los nombres de las habilidades llenan el ancho, como en un cartel. Al elegir
 // una se marcan sus tecnologías, y al revés.
-export default function Habilidades({ titulo, filas, tecnologias, competencias }) {
+export default function Habilidades({ filas, tecnologias, competencias }) {
   const [fija, setFija] = useState(null) // habilidad elegida con clic, toque o teclado
   const [vista, setVista] = useState(null) // { usa } o { tec } bajo el cursor
   const foco = vista ?? fija
@@ -39,7 +39,6 @@ export default function Habilidades({ titulo, filas, tecnologias, competencias }
 
   return (
     <>
-      <h1>{titulo}</h1>
       <div className="mural" onPointerLeave={() => setVista(null)}>
         {filas.map((fila, f) => (
           <Fila key={f}>

@@ -1,11 +1,10 @@
 import Anios from './Anios.jsx'
 import { escalaDe } from './escala.js'
 
-export default function Educacion({ titulo, lista }) {
+export default function Educacion({ lista }) {
   const { anios, barras } = escalaDe(lista)
   return (
     <>
-      <h1>{titulo}</h1>
       <div className="linea linea--estudios">
         <ul>
           {lista.map((item, i) => {

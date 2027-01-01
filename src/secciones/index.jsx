@@ -33,6 +33,6 @@ export const secciones = [
   {
     id: 'contact',
     nombre: (p) => p.contacto.titulo,
-    contenido: (p) => <Contacto {...p.contacto} />,
+    contenido: (p) => <Contacto {...p.contacto} marca={p.marca} />,
   },
 ]

@@ -1,0 +1,238 @@
+/* La ventana de cada sección, entre la barra de sistema y el dock */
+.ventana {
+  position: absolute;
+  --arriba: calc(var(--sistema) + 14px);
+  inset: var(--arriba) max(28px, (100vw - 92rem) / 2) calc(var(--dock) + 14px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 16px;
+  overflow: hidden;
+  /* Vidrio: un velo blanco con un reflejo en diagonal. El fondo ya es difuso, así que no
+     hace falta desenfocarlo (backdrop-filter traba las animaciones). */
+  background: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.1),
+    rgb(255 255 255 / 0.045) 34%,
+    rgb(255 255 255 / 0.03) 66%,
+    rgb(255 255 255 / 0.065)
+  );
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  pointer-events: auto;
+  animation: abrir 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity 0.3s,
+    transform 0.35s cubic-bezier(0.5, 0, 0.3, 1),
+    visibility 0.35s;
+}
+
+/* El filo del vidrio: más luz arriba a la izquierda y abajo a la derecha */
+.ventana::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.09) 30%,
+    rgb(255 255 255 / 0.06) 70%,
+    rgb(255 255 255 / 0.24)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Se abre desde el dock y se cierra hacia él. */
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.95);
+  }
+}
+
+.ventana[data-sale='true'] {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition:
+    opacity 0.17s ease-in,
+    transform 0.17s ease-in;
+}
+
+.titulo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 42px;
+  padding-inline: 12px;
+  user-select: none;
+}
+
+.titulo h1 {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Cerrar, minimizar y agrandar: grises; toman color al acercarse */
+.semaforo {
+  display: flex;
+}
+
+.semaforo > * {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.semaforo > :focus-visible {
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.semaforo svg {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: background-color 0.15s;
+}
+
+.semaforo:is(:hover, :focus-within) svg {
+  background: var(--luz);
+  stroke: rgb(40 10 0 / 0.75);
+}
+
+.cerrar {
+  --luz: #ff6159;
+}
+
+.minimizar {
+  --luz: #ffbd2e;
+}
+
+.agrandar {
+  --luz: #2ac840;
+}
+
+/* Sin cursor no hay a qué acercarse: los símbolos siempre se ven. */
+@media (hover: none) {
+  .semaforo svg {
+    stroke: rgb(255 255 255 / 0.8);
+  }
+}
+
+/* Agrandada, llega a las orillas y pasa por detrás del dock. */
+.ventana[data-grande='true'] {
+  --arriba: var(--sistema);
+  inset: var(--arriba) 0 0 var(--dock-lado);
+  border-radius: 0;
+}
+
+.ventana[data-grande='true'] .panel {
+  margin-bottom: var(--dock);
+}
+
+/* Guardada en el dock */
+.ventana[data-minima='true'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(56%) scale(0.08);
+}
+
+/* Contenido de la ventana */
+.ventana .panel {
+  padding: clamp(0.6rem, 2.4vh, 2rem) clamp(1.25rem, 3.6vw, 4rem);
+  animation: none;
+}
+
+.ventana .panel[data-sale='true'] {
+  opacity: 1;
+  transform: none; /* se mueve la ventana, no su contenido */
+}
+
+/* Tableta en vertical */
+@media (orientation: portrait) and (min-width: 761px) {
+  .ventana {
+    inset-inline: 20px;
+  }
+
+  .titulo {
+    height: 50px;
+  }
+
+  .semaforo > * {
+    width: 36px;
+    height: 44px;
+  }
+}
+
+/* Teléfono, en cualquier posición: las ventanas pasan de lado, como al deslizar el dedo. */
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
+  .ventana {
+    animation-name: pasar-ventana;
+  }
+
+  .ventana[data-sale='true'] {
+    transform: translateX(calc(var(--sentido) * -18%));
+  }
+}
+
+@keyframes pasar-ventana {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--sentido) * 30%));
+  }
+}
+
+/* Teléfono */
+@media (max-width: 760px) and (min-height: 481px) {
+  .ventana {
+    --arriba: calc(var(--sistema) + 6px);
+    inset: var(--arriba) 6px calc(var(--dock) + 6px);
+  }
+
+  .ventana .panel {
+    padding: 0.6rem max(14px, 4vw);
+  }
+
+  .titulo {
+    height: 40px;
+    padding-inline: 6px;
+  }
+
+  .semaforo > * {
+    width: 32px;
+    height: 40px;
+  }
+}
+
+/* Teléfono en horizontal */
+@media (max-height: 480px) and (orientation: landscape) {
+  .ventana {
+    --arriba: calc(var(--sistema) + 6px);
+    inset: var(--arriba) 8px 6px calc(var(--dock-lado) + 2px);
+  }
+
+  .ventana .panel {
+    padding: 0.35rem 1.1rem;
+  }
+
+  .titulo {
+    height: 32px;
+  }
+}

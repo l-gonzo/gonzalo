@@ -1,7 +1,6 @@
 /* Habilidades: mural de letras. Cada fila llena el ancho (ver Fila en secciones/Habilidades.jsx). */
 .mural {
   --ancho-letras: 68vh; /* el alto del mural depende de su ancho */
-  max-width: 42rem;
 }
 
 .fila ul {
@@ -19,7 +18,7 @@
 }
 
 .fila:nth-child(even) ul {
-  color: #93a0b6;
+  color: #b3bcd6;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -109,29 +108,30 @@
   line-height: 1.35;
 }
 
-/* Computadora y tableta en horizontal */
-@media (orientation: landscape) and (min-height: 481px) and (min-width: 761px) {
-  /* Señala el mural, así que se hace a un lado para que se vea la mano. */
-  [data-seccion='skills'] .escenario {
-    translate: 5vw 0;
-  }
-
-  .panel--skills {
-    padding-right: 5vw;
-  }
-}
-
-/* Teléfono y tableta en vertical */
-@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
+/* En horizontal: las letras a la izquierda y las tecnologías a la derecha */
+@media (orientation: landscape) and (min-width: 761px), (orientation: landscape) and (max-height: 480px) {
   .mural {
-    max-width: none;
+    --ancho-letras: 104vh;
+    display: grid;
+    grid-template-columns: minmax(0, var(--ancho-letras)) minmax(max-content, 1fr);
+    column-gap: clamp(1.5rem, 5vw, 5rem);
+  }
+
+  .mural-tecnologias {
+    grid-area: 1 / 2 / 6 / 3;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    align-content: center;
+    gap: clamp(0.6rem, 2.8vh, 1.6rem) clamp(1rem, 2.4vw, 2.5rem);
+    margin-top: 0;
+    font-size: clamp(0.875rem, 1.2vw, 1.15rem);
   }
 }
 
 /* Tableta en vertical */
 @media (orientation: portrait) and (min-width: 761px) {
   .mural {
-    --ancho-letras: 55dvh;
+    --ancho-letras: none;
   }
 
   .fila:nth-child(even) ul {
@@ -182,16 +182,11 @@
   }
 
   .mural-tecnologias {
-    gap: 0.2rem 0.45rem;
-    margin-top: 0.4rem;
+    gap: 0.45rem 1rem;
     font-size: 0.75rem;
   }
 
   .mural-tecnologias li {
     gap: 0.25rem;
-  }
-
-  .mural {
-    --ancho-letras: 68vh;
   }
 }

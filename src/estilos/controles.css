@@ -1,21 +1,14 @@
-.avance {
-  display: none;
-}
-
-/* En horizontal los controles se acomodan solos; en vertical forman el pie. */
-.controles {
-  display: contents;
-}
-
+/* Pausa e idioma, en las esquinas de Inicio. En la laptop: ver sistema.css. */
 .pausa {
   position: absolute;
   right: 1.25rem;
-  z-index: 2;
   bottom: 1.25rem;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 1px solid var(--borde);
   border-radius: 50%;
   background: rgb(15 17 20 / 0.8);
@@ -28,137 +21,70 @@
   color: var(--acento);
 }
 
-/* Siguiente sección: abajo a la izquierda; en pantallas pequeñas, junto a la pausa. */
-.siguiente {
-  position: fixed;
-  bottom: 1.25rem;
-  left: var(--margen);
+.idioma {
+  --lado: 44px;
+  position: absolute;
+  top: 1rem;
+  right: var(--margen);
   z-index: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--lado) - 4px));
   align-items: center;
-  gap: 0.65rem;
-  height: 44px;
-  padding: 0;
+  height: var(--lado);
+  padding: 4px;
   border: 0;
-  background: none;
+  border-radius: 22px;
+  background: rgb(26 30 37 / 0.82);
+  box-shadow: inset 0 0 0 1px var(--linea);
   color: var(--suave);
   font: inherit;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.siguiente svg {
-  fill: none;
-  stroke: var(--acento);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: translate 0.2s;
+.idioma::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(var(--lado) - 4px);
+  height: calc(var(--lado) - 8px);
+  border-radius: 18px;
+  background: var(--pizarra);
+  transition: translate 0.3s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 
-.siguiente:hover {
+.idioma[data-idioma='es']::before {
+  translate: 100% 0;
+}
+
+.idioma span {
+  position: relative;
+}
+
+.idioma:hover,
+.idioma[data-idioma='en'] span:first-child,
+.idioma[data-idioma='es'] span:last-child {
   color: var(--texto);
-}
-
-.siguiente:hover svg {
-  translate: 0 3px;
-}
-
-.siguiente[data-inicio='true'] svg {
-  animation: asomar 1.4s 2s ease-in-out 3;
-}
-
-@keyframes asomar {
-  50% {
-    transform: translateY(6px);
-  }
-}
-
-/* En la última sección, en el lugar de "siguiente" */
-.derechos {
-  position: fixed;
-  bottom: 1.25rem;
-  left: var(--margen);
-  z-index: 2;
-  color: var(--suave);
-  font-size: 0.9375rem;
-  line-height: 44px;
-  white-space: nowrap;
-  animation: aparecer 0.45s 0.3s ease-out backwards;
 }
 
 /* Teléfono y tableta en vertical */
 @media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
-  .controles {
-    position: absolute;
-    right: var(--margen);
-    bottom: 0;
-    left: var(--margen);
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    height: var(--pie);
-  }
-
   .pausa {
-    position: static;
-    flex: none;
-    background: none;
+    right: auto;
+    bottom: 10px;
+    left: var(--margen);
   }
 
-  .avance {
-    flex: 1;
-    display: grid;
-    grid-auto-flow: column;
-    gap: 5px;
-  }
-
-  .avance i {
-    height: 3px;
-    border-radius: 2px;
-    background: #333c49;
-    transition: background-color 0.3s;
-  }
-
-  .avance i[data-visto='true'] {
-    background: var(--acento);
-  }
-
-  .siguiente {
-    position: static;
-    padding-inline: 1.1rem;
-    border-radius: 22px;
-    background: var(--pizarra);
-    color: var(--texto);
-  }
-
-  .derechos {
-    position: static;
-  }
-}
-
-/* Tableta en vertical */
-@media (orientation: portrait) and (min-width: 761px) {
-  .pausa,
-  .siguiente {
-    font-size: 17px;
+  .idioma {
+    top: 0.5rem;
   }
 }
 
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
-  .siguiente {
-    right: calc(1.25rem + 44px + 0.6rem);
-    left: auto;
-    justify-content: center;
-    width: 44px;
-    border: 1px solid var(--borde);
-    border-radius: 50%;
-    background: rgb(15 17 20 / 0.8);
-  }
-
-  .siguiente span {
-    display: none;
+  .idioma {
+    top: 0.35rem;
   }
 }

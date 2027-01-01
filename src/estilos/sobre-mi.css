@@ -69,6 +69,34 @@
   font-weight: 600;
 }
 
+/* En horizontal: el texto a la izquierda y el dibujo, grande, a la derecha */
+@media (orientation: landscape) and (min-width: 761px), (orientation: landscape) and (max-height: 480px) {
+  .panel--about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-content: safe center;
+    column-gap: clamp(2rem, 6vw, 6rem);
+  }
+
+  .panel--about > * {
+    grid-column: 1;
+  }
+
+  .panel--about > .enfoque {
+    grid-area: 1 / 2 / 6 / 3;
+    align-self: center;
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 481px) {
+  .panel.panel--about .entrada {
+    font-size: clamp(1.35rem, min(2.75vw, 5.2vh), 3rem);
+    line-height: 1.16;
+  }
+}
+
 /* Teléfono y tableta en vertical */
 @media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
   .enfoque {
@@ -105,11 +133,6 @@
 @media (max-height: 480px) and (orientation: landscape) {
   .panel--about .entrada {
     font-size: 1rem;
-  }
-
-  .enfoque {
-    max-width: 21rem;
-    margin-top: 0.5rem;
   }
 
   .enfoque ul {

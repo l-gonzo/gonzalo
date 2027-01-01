@@ -20,9 +20,15 @@ export async function abrir(page, seccion = '', idioma = 'en') {
   await page.locator('.carga').waitFor({ state: 'detached' })
 }
 
+/** Espera a que la cámara termine de ir a la laptop o de regresar al personaje. */
+export const llegar = async (page, vista) => {
+  await expect(page.locator(`.pantalla[data-vista=${vista}]`)).toBeVisible({ timeout: 10_000 })
+  await expect(page.locator('.camara')).toBeHidden({ timeout: 10_000 })
+}
+
 export const ir = async (page, seccion) => {
   await page.evaluate((id) => (window.location.hash = id), seccion)
-  await expect(page.locator(`.panel--${seccion}:not([data-sale=true])`)).toBeVisible()
+  await expect(page.locator(`.panel--${seccion}:not([data-sale=true])`)).toBeVisible({ timeout: 10_000 })
 }
 
 export const enSeccion = (page, seccion) => expect(page).toHaveURL(new RegExp(`#${seccion}$`))
