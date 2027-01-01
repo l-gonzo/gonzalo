@@ -133,8 +133,9 @@ export default {
 
   contacto: {
     titulo: 'Contacto',
-    texto: 'Escríbeme por LinkedIn o revisa mi código en GitHub.',
+    texto: 'Escríbeme por correo o LinkedIn, o revisa mi código en GitHub.',
     etiquetaCorreo: 'Correo',
+    verCorreo: 'Mostrar',
     correo,
     enlaces,
   },

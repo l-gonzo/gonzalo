@@ -71,3 +71,20 @@ test('la vista previa al compartir apunta a una imagen que existe', async ({ pag
   const respuesta = await request.get(new URL(imagen).pathname)
   expect(respuesta.headers()['content-type']).toBe('image/jpeg')
 })
+
+test('el correo no está en la página ni en el código hasta pedirlo', async ({ page, request }) => {
+  const direccion = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i
+  await abrir(page, 'contact')
+  expect(await page.content()).not.toMatch(direccion)
+  for (const url of await page.locator('script[src]').evaluateAll((lista) => lista.map((e) => e.src))) {
+    expect((await (await request.get(url)).text()).match(direccion)).toBeNull()
+  }
+  await page.locator('.contactos button').click()
+  const enlace = page.locator('.contactos a[href^="mailto:"]')
+  await expect(enlace).toContainText(direccion)
+  await expect(enlace).toBeFocused()
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 640 })
+    expect(await enlace.evaluate((e) => e.scrollWidth - e.clientWidth), `${width}`).toBe(0)
+  }
+})

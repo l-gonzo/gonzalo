@@ -132,8 +132,9 @@ export default {
 
   contacto: {
     titulo: 'Contact',
-    texto: 'Message me on LinkedIn or check out my code on GitHub.',
+    texto: 'Message me by email or on LinkedIn, or check out my code on GitHub.',
     etiquetaCorreo: 'Email',
+    verCorreo: 'Show',
     correo,
     enlaces,
   },

@@ -2,7 +2,9 @@
 
 export const nombre = 'Luis Gonzalo'
 export const marca = 'Gonzalo' // en la barra y en el ©
-export const correo = '' // Escribe tu correo para que aparezca en la página.
+// El correo, codificado para que los bots de spam no lo encuentren. Para cambiarlo, pega aquí lo
+// que devuelva btoa('tu@correo.com') en la consola del navegador. Vacío, no se muestra.
+export const correo = 'Z28ubWVuZGV6QG91dGxvb2suY29t'
 export const enlaces = [
   { etiqueta: 'LinkedIn', texto: 'in/l-gonzalo', icono: 'linkedin', url: 'https://www.linkedin.com/in/l-gonzalo' },
   { etiqueta: 'GitHub', texto: 'l-gonzo', icono: 'github', url: 'https://github.com/l-gonzo' },
