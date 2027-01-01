@@ -32,7 +32,7 @@ export default function App() {
     adentro,
     animar,
     cargada,
-    alVolver: personaje.saludar,
+    alVolver: personaje.llegar,
   })
   // De regreso a Inicio el contenido no se desvanece: se aleja junto con la laptop.
   const sale = actual !== mostrada && (adentro || !animar)

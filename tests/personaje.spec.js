@@ -51,10 +51,10 @@ test('descarga solo lo que se va a ver', async ({ page }) => {
   const pedidos = anotarDescargas(page)
   await abrir(page)
   await expect.poll(() => [...pedidos].sort()).toEqual([
-    'clips/mirada', 'clips/saludo', 'clips/transicion', 'frames',
+    'clips/mirada', 'clips/saludo', 'clips/teclear', 'clips/transicion', 'frames',
   ])
   await page.waitForTimeout(2000)
-  expect(pedidos.size).toBe(4)
+  expect(pedidos.size).toBe(5)
 })
 
 test.describe('teléfono', () => {
@@ -64,10 +64,10 @@ test.describe('teléfono', () => {
     const pedidos = anotarDescargas(page)
     await espiarFrames(page)
     await abrir(page)
-    await vio(page, 'saludo')
+    await vio(page, 'teclear')
     await page.waitForTimeout(1500)
     expect([...pedidos].sort()).toEqual([
-      'ligera/clips/saludo', 'ligera/clips/transicion', 'ligera/frames',
+      'ligera/clips/saludo', 'ligera/clips/teclear', 'ligera/clips/transicion', 'ligera/frames',
     ])
     await page.locator('.tocar').tap()
     await vio(page, 'pulgar')
@@ -77,7 +77,7 @@ test.describe('teléfono', () => {
 test('sigue el cursor aunque se haya quedado quieto durante un gesto', async ({ page }) => {
   await espiarFrames(page)
   await abrir(page)
-  await vio(page, 'saludo')
+  await vio(page, 'teclear')
   await page.mouse.move(300, 400)
   await page.mouse.move(40, 400)
   await sigueElCursor(page, { mover: false })
@@ -112,5 +112,49 @@ test('la pausa congela al personaje y no repite el gesto al reanudar', async ({ 
   await page.waitForTimeout(1500)
   const nuevos = await page.evaluate((n) => window.__vistos.slice(n), antes)
   expect(nuevos.length).toBeGreaterThan(0)
-  expect(nuevos.some((v) => v === 'saludo/1')).toBe(false)
+  expect(nuevos.some((v) => v === 'teclear/1')).toBe(false)
+})
+
+const recortados = (page) =>
+  page.locator('.panel--home').evaluate((e) => e.querySelectorAll('[style*="clip-path"]').length)
+
+test('al llegar a Inicio teclea, con sonido, y las letras se escriben', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__sonidos = []
+    const { start } = AudioBufferSourceNode.prototype
+    AudioBufferSourceNode.prototype.start = function (cuando, desde) {
+      window.__sonidos.push(desde)
+      return start.call(this, cuando, desde)
+    }
+  })
+  await espiarFrames(page)
+  await abrir(page)
+  expect(await recortados(page)).toBeGreaterThan(5)
+  await vio(page, 'teclear')
+  const alTerminar = await page.waitForFunction(
+    () => !document.querySelector('.cursor-texto') && window.__vistos.at(-1),
+  )
+  expect(await alTerminar.jsonValue()).toMatch(/^teclear/) // terminan antes que él
+  expect(await recortados(page)).toBe(0)
+  expect(await page.evaluate(() => window.__sonidos.length)).toBe(1)
+  await vio(page, 'saludo') // y al terminar, saluda una vez
+  await expect.poll(() => ultimo(page), { timeout: 15_000 }).toMatch(/^frames/)
+  const gestos = await page.evaluate(() =>
+    window.__vistos.map((v) => v.split('/')[0]).filter((v, i, todos) => v !== 'frames' && v !== todos[i - 1]),
+  )
+  expect(gestos).toEqual(['teclear', 'saludo'])
+})
+
+test('en pausa las letras se ven completas', async ({ page }) => {
+  await abrir(page)
+  await page.locator('.pausa').click()
+  expect(await recortados(page)).toBe(0)
+  await page.locator('.pausa').click()
+  expect(await recortados(page)).toBe(0)
+})
+
+test('las letras se escriben aunque el movimiento no llegue', async ({ page }) => {
+  await page.route('**/clips/teclear/**', () => {}) // nunca responde
+  await abrir(page)
+  await expect.poll(() => recortados(page), { timeout: 10_000 }).toBe(0)
 })

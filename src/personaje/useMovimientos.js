@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
+import { telon } from '../telon.js'
 import { crearBiblioteca, descargar, descargarTodos } from './biblioteca.js'
 import { MIRADA } from './pista.js'
 
@@ -38,15 +39,19 @@ export default function useMovimientos({
   }, [total])
 
   // Es un evento para que reanudar la animación no repita una petición vieja.
-  const atender = useEffectEvent(({ nombre }) => {
+  const atender = useEffectEvent(({ nombre, luego }) => {
     if (!reproduciendo) return undefined
     const memoria = memoriaRef.current
     let vigente = true
     const pedir = () =>
       biblioteca
         .cargar(nombre)
+        .then(() => telon) // que no empiece detrás de la pantalla de carga
         .then(() => {
-          if (vigente) memoria.pendiente = nombre
+          if (!vigente) return undefined
+          memoria.pendiente = nombre
+          memoria.luego = luego
+          return luego && biblioteca.cargar(luego, { priority: 'low' })
         })
         .catch(avisar)
     // Si enseguida llega otra petición, la anterior no se descarga.
@@ -54,6 +59,7 @@ export default function useMovimientos({
     return () => {
       clearTimeout(espera)
       vigente = false
+      memoria.luego = null
       memoria.pendiente = null // si llega otra antes de que empiece, gana la última
     }
   })

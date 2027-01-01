@@ -15,6 +15,13 @@
   line-height: 1.1;
 }
 
+/* El último año, si acaba de empezar: la etiqueta va a la izquierda de su marca */
+.anios [data-orilla='true'] {
+  padding: 0 0.35rem 0 0;
+  border-right: 1px solid var(--borde);
+  border-left: 0;
+}
+
 .linea button {
   position: relative;
   display: block;
@@ -59,6 +66,13 @@
 
 .linea button strong[style*='left'] {
   color: var(--texto);
+}
+
+/* A la izquierda de su barra; si no cabe, en dos renglones */
+.linea button strong[style*='right'] {
+  line-height: 1.05;
+  text-align: right;
+  white-space: normal;
 }
 
 .linea button:hover i {

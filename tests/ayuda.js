@@ -43,6 +43,7 @@ export const espiarFrames = (page, { fallaDecodificar } = {}) =>
     const { fetch, createImageBitmap } = window
     window.fetch = async (...args) => {
       const respuesta = await fetch(...args)
+      if (!String(args[0]).includes('/frame_')) return respuesta
       const blob = await respuesta.blob()
       const [carpeta, archivo] = String(args[0]).split('/').slice(-2)
       rutas.set(blob, `${carpeta}/${Number(archivo.match(/\d+/)[0])}`)

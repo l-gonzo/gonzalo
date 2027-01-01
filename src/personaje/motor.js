@@ -11,6 +11,7 @@ export const crearMemoria = () => ({
   nombre: REPOSO, // movimiento en curso
   posicion: undefined, // y su frame
   pendiente: null, // movimiento descargado que espera su turno; gana el último
+  luego: null, // el que va después de ese, sin que se lo pidan
   cursor: null, // { x, hora } del último movimiento
   finMirada: -Infinity, // hora en que dejó de seguir el cursor por estar quieto
 })
@@ -18,10 +19,11 @@ export const crearMemoria = () => ({
 /**
  * Elige qué movimiento toca, lo avanza y lo dibuja en cada cuadro. Si no se
  * `reproduce`, dibuja el frame actual y se detiene. Con `pose.posar` va a la pose base y
- * espera ahí. Devuelve la función que lo apaga.
+ * espera ahí. `alAvanzar` recibe en cada cuadro el movimiento y su frame, o null si se
+ * detiene. Devuelve la función que lo apaga.
  */
 export function iniciarMotor({
-  canvas, memoria, pose, reposo, biblioteca, clips, mirada, fps, tamano, reproduciendo,
+  canvas, memoria, pose, reposo, biblioteca, clips, mirada, fps, tamano, reproduciendo, alAvanzar,
 }) {
   const lienzo = crearLienzo(canvas, tamano)
   const animar = reproduciendo && reposo.length > 1
@@ -87,6 +89,10 @@ export function iniciarMotor({
       if (memoria.pendiente === pista.nombre) memoria.pendiente = null
       if (pista.posicion < pista.ultimo - 5) return memoria.pendiente
     }
+    if (!memoria.pendiente && memoria.luego && biblioteca.archivos(memoria.luego)) {
+      memoria.pendiente = memoria.luego
+      memoria.luego = null
+    }
     const sigue = elegir(objetivo, activo)
     preparar(sigue)
     if (sigue && enPoseBase(pista, mirada.centro) && siguiente.frame(siguiente.posicion)) {
@@ -133,18 +139,20 @@ export function iniciarMotor({
   const avanzar = (segundos, objetivo, sigue) => {
     if (pista.nombre === MIRADA) girar(pista, sigue ? mirada.centro : objetivo, segundos)
     else recorrer(pista, sigue, fps * segundos, segundos)
+    alAvanzar(pista.nombre, pista.posicion)
     memoria.nombre = pista.nombre
     memoria.posicion = pista.posicion
   }
 
   const posar = (segundos) => {
+    alAvanzar(null)
     pose.lista = irAPose(pista, mirada.centro, fps * segundos, segundos)
     memoria.nombre = pista.nombre
     memoria.posicion = pista.posicion
   }
 
   const animarCuadro = (ahora) => {
-    if (pose.posar) memoria.pendiente = null
+    if (pose.posar) memoria.pendiente = memoria.luego = null
     const activo = cursorActivo(ahora)
     const objetivo = activo ? giroHacia(memoria.cursor.x, canvas, mirada) : mirada.centro
     const sigue = pose.posar ? null : planear(objetivo, activo, ahora)
@@ -178,6 +186,7 @@ export function iniciarMotor({
   raf = requestAnimationFrame(animar ? animarCuadro : dibujarQuieto)
   return () => {
     cancelAnimationFrame(raf)
+    alAvanzar(null)
     pista.cerrar()
     siguiente?.cerrar()
   }

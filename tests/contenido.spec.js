@@ -37,7 +37,7 @@ test('los roles se turnan y la pausa los detiene', async ({ page }) => {
   await abrir(page)
   const rol = page.locator('.roles [data-estado=actual]')
   const primero = await rol.textContent()
-  await expect(rol).not.toHaveText(primero, { timeout: 6000 })
+  await expect(rol).not.toHaveText(primero, { timeout: 15_000 }) // empiezan después de escribirse
   await page.locator('.pausa').click()
   const detenido = await rol.textContent()
   await page.waitForTimeout(3200)
@@ -88,3 +88,15 @@ test('el correo se copia sin aparecer nunca en la página ni en el código', asy
   expect(await page.content()).not.toMatch(direccion)
   await expect(boton).toContainText('Escribir')
 })
+
+for (const fecha of ['2027-01-01', '2027-06-15', '2028-01-31']) {
+  test(`la línea de Experiencia cabe el ${fecha}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    await page.clock.setSystemTime(new Date(`${fecha}T12:00:00`))
+    await abrir(page, 'experience')
+    expect(await page.locator('.panel').evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0)
+    for (const nombre of await page.locator('.linea strong').all()) {
+      expect((await nombre.boundingBox()).x).toBeGreaterThanOrEqual(0)
+    }
+  })
+}

@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useCursor } from './cursor.js'
 import { ORILLA } from './lienzo.js'
 import { crearMemoria, iniciarMotor } from './motor.js'
+import { alAvanzar } from './tecleo.js'
 import useMovimientos from './useMovimientos.js'
 
 // Ancho del personaje en píxeles físicos, sin pasar de la resolución del frame.
@@ -27,7 +28,7 @@ function useAnchoFisico(canvasRef, maximo) {
 
 /**
  * Personaje en un <canvas>: respira en reposo y, cuando recibe una `peticion`
- * ({ nombre }), hace ese movimiento una vez y vuelve al reposo. Entre un
+ * ({ nombre, luego }), hace ese movimiento una vez, después el de `luego` y vuelve al reposo. Entre un
  * movimiento y otro, voltea para seguir el cursor (`mirada`). `proximos` son los
  * movimientos que conviene ir descargando. `poseRef` lo lleva a la pose base para que
  * empiece la transición (camara.js) y `alCargar` avisa que el reposo ya está completo.
@@ -72,6 +73,7 @@ export default function AnimacionFrames({
       mirada,
       fps,
       reproduciendo,
+      alAvanzar,
     })
   }, [reposo, biblioteca, anchoFisico, reproduciendo, fps, ancho, alto, clips, mirada, poseRef])
 

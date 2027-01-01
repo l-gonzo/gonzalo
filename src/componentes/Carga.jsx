@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { leerIdioma } from '../perfil/idioma.js'
 import { perfiles } from '../perfil/index.js'
+import { abrirTelon } from '../telon.js'
 import { total } from '../personaje/datos/frames.json'
 import '../estilos/carga.css'
 
@@ -35,6 +36,7 @@ export default function Carga() {
       clearInterval(reloj)
       setTimeout(() => delete raiz.dataset.cargando, 250)
       setFase('saliendo')
+      abrirTelon()
       salida = setTimeout(() => setFase('fuera'), TELON + 250)
     }, 60)
 

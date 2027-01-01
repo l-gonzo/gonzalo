@@ -64,7 +64,7 @@
   white-space: pre-line;
   text-shadow: 0 1px 10px var(--fondo);
   rotate: -5deg;
-  animation: descubrir 0.6s 1.6s ease-out backwards;
+  animation: descubrir 0.6s 3.6s ease-out backwards;
 }
 
 .nota svg {
@@ -81,11 +81,11 @@
 }
 
 .nota path {
-  animation: dibujar 0.6s 2.2s ease-out backwards;
+  animation: dibujar 0.6s 4.2s ease-out backwards;
 }
 
 .nota path + path {
-  animation-delay: 2.7s;
+  animation-delay: 4.7s;
   animation-duration: 0.3s;
 }
 

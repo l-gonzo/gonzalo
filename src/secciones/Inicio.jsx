@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import useEscritura from '../hooks/useEscritura.js'
 import { prefiereSinMovimiento } from '../pantalla.js'
 import Tecnologias from './Tecnologias.jsx'
 
@@ -64,11 +65,12 @@ function Entrar({ texto }) {
 }
 
 export default function Inicio({ saludo, nombre, roles, principales, interfaz, animado }) {
+  const [cursorRef, escrito] = useEscritura(animado)
   return (
     <>
       <p className="saludo">{saludo}</p>
       <h1>{nombre}</h1>
-      <Roles roles={roles} animado={animado} />
+      <Roles roles={roles} animado={animado && escrito} />
       <div className="acciones">
         <Entrar texto={interfaz.verPortafolio} />
         <a className="enlace" href="#contact">
@@ -76,6 +78,7 @@ export default function Inicio({ saludo, nombre, roles, principales, interfaz, a
         </a>
       </div>
       <Tecnologias lista={principales} />
+      {!escrito && <i className="cursor-texto" ref={cursorRef} aria-hidden="true" />}
     </>
   )
 }

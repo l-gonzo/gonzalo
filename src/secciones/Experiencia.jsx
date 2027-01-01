@@ -15,7 +15,7 @@ export default function Experiencia({ lista }) {
         <ul>
           {lista.map((item, i) => {
             const { x, ancho } = barras[i]
-            const dentro = ancho > 50 // si no cabe en la barra, el nombre va a su izquierda
+            const dentro = x < 30 // el nombre va en la barra o, si hay lugar, a su izquierda
             return (
               <li key={i} style={{ '--i': lista.length - 1 - i }}>
                 <button
@@ -25,7 +25,7 @@ export default function Experiencia({ lista }) {
                   onClick={() => setElegido(i)}
                 >
                   <i style={{ left: `${x}%`, width: `${ancho}%` }} />
-                  <strong style={dentro ? { left: `${x}%` } : { right: `${100 - x}%` }}>
+                  <strong style={dentro ? { left: `${x}%` } : { right: `${100 - x}%`, maxWidth: `${x}%` }}>
                     {item.titulo}
                   </strong>
                 </button>
