@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { crearBiblioteca, descargar, descargarTodos } from './biblioteca.js'
 import { MIRADA } from './pista.js'
 
-const DE_PASO = 250 // ms en una sección antes de descargar su movimiento
+const DE_PASO = 250 // ms antes de descargar el movimiento pedido
 const DESPUES = 1000 // ms para adelantar el que sigue; deja pasar primero lo que se ve
 
 const avisar = (error) => console.error(error)
@@ -49,7 +49,7 @@ export default function useMovimientos({
           if (vigente) memoria.pendiente = nombre
         })
         .catch(avisar)
-    // Al pasar rápido por varias secciones no se descargan todos sus movimientos.
+    // Si enseguida llega otra petición, la anterior no se descarga.
     const espera = setTimeout(pedir, biblioteca.archivos(nombre) ? 0 : DE_PASO)
     return () => {
       clearTimeout(espera)

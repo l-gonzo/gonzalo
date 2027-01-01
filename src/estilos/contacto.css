@@ -16,10 +16,6 @@
   transition: color 0.2s;
 }
 
-.contactos strong {
-  font-weight: 700;
-}
-
 .contactos span {
   margin-left: auto;
   color: var(--suave);

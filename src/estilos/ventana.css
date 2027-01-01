@@ -1,8 +1,7 @@
 /* La ventana de cada sección, entre la barra de sistema y el dock */
 .ventana {
   position: absolute;
-  --arriba: calc(var(--sistema) + 14px);
-  inset: var(--arriba) max(28px, (100vw - 92rem) / 2) calc(var(--dock) + 14px);
+  inset: calc(var(--sistema) + 14px) max(28px, (100vw - 92rem) / 2) calc(var(--dock) + 14px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   border-radius: 16px;
@@ -138,8 +137,7 @@
 
 /* Agrandada, llega a las orillas y pasa por detrás del dock. */
 .ventana[data-grande='true'] {
-  --arriba: var(--sistema);
-  inset: var(--arriba) 0 0 var(--dock-lado);
+  inset: var(--sistema) 0 0 var(--dock-lado);
   border-radius: 0;
 }
 
@@ -202,8 +200,7 @@
 /* Teléfono */
 @media (max-width: 760px) and (min-height: 481px) {
   .ventana {
-    --arriba: calc(var(--sistema) + 6px);
-    inset: var(--arriba) 6px calc(var(--dock) + 6px);
+    inset: calc(var(--sistema) + 6px) 6px calc(var(--dock) + 6px);
   }
 
   .ventana .panel {
@@ -224,8 +221,7 @@
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .ventana {
-    --arriba: calc(var(--sistema) + 6px);
-    inset: var(--arriba) 8px 6px calc(var(--dock-lado) + 2px);
+    inset: calc(var(--sistema) + 6px) 8px 6px calc(var(--dock-lado) + 2px);
   }
 
   .ventana .panel {

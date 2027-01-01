@@ -1,8 +1,7 @@
 /* Ilustraciones */
 .figura {
-  display: block;
   fill: none;
-  stroke-width: 2.5;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -13,7 +12,7 @@
 
 .f-acento {
   stroke: var(--acento);
-  stroke-width: 3.5;
+  stroke-width: 2.4;
   animation: dibujar 1s 0.35s cubic-bezier(0.5, 0, 0.2, 1) backwards;
 }
 

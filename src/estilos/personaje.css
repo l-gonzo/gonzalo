@@ -44,7 +44,6 @@
   left: 50%;
   translate: -56.68% 0;
   width: calc(var(--cuadro) * 1108 / 960);
-  height: auto;
   aspect-ratio: 1108 / 720;
   mask-image:
     linear-gradient(to right, transparent var(--desde), #000 var(--hasta), #000 86%, transparent),
@@ -101,9 +100,7 @@
 
   /* Completo, hasta la laptop; abajo se funde con el fondo, detrás del contenido. */
   .escenario canvas {
-    top: auto;
     bottom: -8%;
-    left: 50%;
   }
 
   .tocar {
@@ -133,8 +130,6 @@
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .escenario {
-    position: absolute;
-    right: -3vw;
     width: 55vw;
     height: calc(100dvh - 3rem);
   }

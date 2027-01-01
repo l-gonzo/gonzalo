@@ -90,10 +90,7 @@ a {
 
 h1 {
   margin-bottom: clamp(0.9rem, 3.2vh, 2rem);
-  font-size: clamp(2rem, min(3.6vw, 7vh), 3.5rem);
-  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 

@@ -4,7 +4,7 @@ import { secciones } from '../secciones/index.jsx'
 
 const SALIDA = 170 // ms que tarda en irse una sección; igual que en estilos/panel.css
 
-export const leerSeccion = () => {
+const leerSeccion = () => {
   const id = window.location.hash.slice(1)
   return secciones.find((s) => s.id === id) ?? secciones[0]
 }
@@ -30,7 +30,7 @@ export function useSeccion() {
   }
 
   // Al desplazarse se reemplaza la entrada del historial: "atrás" no recorre cada
-  // sección por la que se pasó. Los enlaces del menú sí agregan una.
+  // sección por la que se pasó. Los enlaces del dock sí agregan una.
   // De lado solo se pasa entre las secciones de la laptop: no entra ni sale de ella.
   const mover = (paso, deLado = false) => {
     const seccion = secciones[indice + paso]
@@ -39,8 +39,7 @@ export function useSeccion() {
     mostrar(seccion)
   }
 
-  // Un solo registro: si se renovara en cada render, otro `hashchange` atendido antes
-  // (el que cierra el menú) lo quitaría a medio evento.
+  // Un solo registro: si se renovara en cada render, podría perderse un `hashchange`.
   const alCambiarHash = useEffectEvent(() => mostrar(leerSeccion()))
   useEffect(() => {
     const alCambiar = () => alCambiarHash()

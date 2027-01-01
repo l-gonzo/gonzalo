@@ -1,8 +1,5 @@
-/* Línea de tiempo a escala: cada barra ocupa los meses reales. */
-.linea {
-  --alto: clamp(2.1rem, 6.4vh, 3.6rem);
-}
-
+/* Línea de tiempo a escala: cada barra ocupa los meses reales. Su grosor (--alto) se define
+   abajo, por tamaño de pantalla. */
 .anios {
   position: relative;
   height: 1.5rem;

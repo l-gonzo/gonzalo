@@ -80,7 +80,6 @@
 .panel p {
   max-width: 52ch;
   color: var(--suave);
-  font-size: clamp(1rem, 1.25vw, 1.2rem);
   line-height: 1.55;
 }
 
@@ -133,7 +132,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.1rem;
-  color: var(--texto);
   font-size: clamp(0.875rem, 1vw, 1rem);
 }
 
@@ -158,15 +156,6 @@
   .panel--home {
     position: absolute;
     inset: var(--barra) 0 var(--pie);
-    padding: 0.7rem var(--margen) 0.4rem;
-  }
-
-  .panel h1 {
-    margin-bottom: clamp(1rem, 3dvh, 2.25rem);
-    font-size: 2.25rem;
-  }
-
-  .panel--home {
     justify-content: flex-start;
     padding: var(--franja) var(--margen) 0.4rem;
     pointer-events: none; /* deja tocar al personaje */
@@ -179,10 +168,6 @@
 
 /* Tableta en vertical */
 @media (orientation: portrait) and (min-width: 761px) {
-  .panel h1 {
-    font-size: 3.25rem;
-  }
-
   .panel p {
     max-width: 60ch;
   }
@@ -220,17 +205,14 @@
 /* Teléfono en horizontal */
 @media (max-height: 480px) and (orientation: landscape) {
   .panel {
-    justify-content: safe center;
     padding-block: 0.25rem 0.5rem;
   }
 
   .panel h1 {
     margin-bottom: 0.6rem;
-    font-size: 1.75rem;
   }
 
   .panel p {
-    margin-top: 0;
     font-size: 0.875rem;
     line-height: 1.35;
   }

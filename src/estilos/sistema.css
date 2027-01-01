@@ -45,7 +45,6 @@
   --lado: 32px;
   position: relative;
   inset: auto;
-  padding: 4px;
   font-size: 13px;
 }
 
@@ -280,7 +279,6 @@
 /* Teléfono en horizontal: el dock, a la izquierda */
 @media (max-height: 480px) and (orientation: landscape) {
   .pantalla {
-    --sistema: 38px;
     --dock: 6px;
     --dock-lado: 60px;
   }

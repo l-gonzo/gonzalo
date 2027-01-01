@@ -1,6 +1,6 @@
 import { perfiles } from './index.js'
 
-export const PRINCIPAL = 'en'
+const PRINCIPAL = 'en'
 
 // El que eligió la persona con el botón; si no ha elegido, el principal.
 export const leerIdioma = () => {

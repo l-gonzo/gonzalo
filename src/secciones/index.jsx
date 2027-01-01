@@ -6,7 +6,7 @@ import Inicio from './Inicio.jsx'
 import Proyectos from './Proyectos.jsx'
 import SobreMi from './SobreMi.jsx'
 
-// El orden de esta lista es el orden del menú. Los id van en la URL, en inglés en ambos idiomas.
+// El orden de esta lista es el orden del dock. Los id van en la URL, en inglés en ambos idiomas.
 export const secciones = [
   { id: 'home', nombre: (p) => p.interfaz.inicio, contenido: (p) => <Inicio {...p} /> },
   { id: 'about', nombre: (p) => p.sobreMi.titulo, contenido: (p) => <SobreMi {...p.sobreMi} /> },

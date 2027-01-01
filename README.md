@@ -11,7 +11,7 @@ Abre http://localhost:5173. Cada push a `main` publica el sitio en
 https://l-gonzo.github.io/ (`.github/workflows/pages.yml`).
 
 - Textos: `src/perfil/es.js` y `src/perfil/en.js`; enlaces y tecnologías: `src/perfil/comun.js`
-- Secciones y orden del menú: `src/secciones`
+- Secciones y orden del dock: `src/secciones`
 - Sistema de la laptop (barra, ventana y dock), controles, pantalla de carga e íconos: `src/componentes`
 - Animación: `src/personaje`
 - Estilos: `src/estilos`

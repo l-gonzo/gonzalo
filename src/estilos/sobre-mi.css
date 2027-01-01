@@ -1,14 +1,12 @@
 /* Sobre mí: una línea continua que pasa de datos a red y a ventana */
 .panel--about .entrada {
   max-width: 24em;
-  font-size: clamp(1.35rem, min(2.3vw, 4.4vh), 2.1rem);
   font-weight: 500;
   line-height: 1.22;
   letter-spacing: -0.015em;
 }
 
 .enfoque {
-  max-width: min(40rem, 72vh); /* en pantallas bajas el dibujo cede espacio */
   margin-top: clamp(0.75rem, 3.2vh, 2.25rem);
 }
 
@@ -85,7 +83,6 @@
   .panel--about > .enfoque {
     grid-area: 1 / 2 / 6 / 3;
     align-self: center;
-    max-width: none;
     margin-top: 0;
   }
 }
@@ -94,13 +91,6 @@
   .panel.panel--about .entrada {
     font-size: clamp(1.35rem, min(2.75vw, 5.2vh), 3rem);
     line-height: 1.16;
-  }
-}
-
-/* Teléfono y tableta en vertical */
-@media (orientation: portrait), (max-width: 760px) and (min-height: 481px) {
-  .enfoque {
-    max-width: none;
   }
 }
 

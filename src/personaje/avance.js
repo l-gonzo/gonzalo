@@ -3,7 +3,7 @@ import { MIRADA, REPOSO } from './pista.js'
 // Un movimiento nunca se corta: el siguiente espera a que termine y a que el
 // personaje esté en la pose base. Mientras espera, el actual va algo más rápido.
 const PRISA = 1.35
-const PRISA_REPOSO = 2 // del reposo a un movimiento pedido (clic o sección)
+const PRISA_REPOSO = 2 // del reposo a un movimiento pedido (al llegar o al hacer clic)
 
 const PRISA_SALIDA = 3.2 // para que empiece la transición a la laptop
 

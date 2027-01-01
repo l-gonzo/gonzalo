@@ -1,8 +1,4 @@
 /* Habilidades: mural de letras. Cada fila llena el ancho (ver Fila en secciones/Habilidades.jsx). */
-.mural {
-  --ancho-letras: 68vh; /* el alto del mural depende de su ancho */
-}
-
 .fila ul {
   display: flex;
   justify-content: space-between;
@@ -27,7 +23,7 @@
 /* Las filas se descubren una tras otra. */
 .fila {
   container-type: inline-size;
-  max-width: var(--ancho-letras);
+  max-width: var(--ancho-letras, none);
   animation: descubrir 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
 }
 
@@ -111,7 +107,7 @@
 /* En horizontal: las letras a la izquierda y las tecnologías a la derecha */
 @media (orientation: landscape) and (min-width: 761px), (orientation: landscape) and (max-height: 480px) {
   .mural {
-    --ancho-letras: 104vh;
+    --ancho-letras: 104vh; /* el alto del mural depende de su ancho */
     display: grid;
     grid-template-columns: minmax(0, var(--ancho-letras)) minmax(max-content, 1fr);
     column-gap: clamp(1.5rem, 5vw, 5rem);
@@ -130,10 +126,6 @@
 
 /* Tableta en vertical */
 @media (orientation: portrait) and (min-width: 761px) {
-  .mural {
-    --ancho-letras: none;
-  }
-
   .fila:nth-child(even) ul {
     line-height: 1.2;
   }
@@ -150,15 +142,10 @@
     grid-template-columns: repeat(4, auto);
     justify-content: space-between;
     gap: 0.6rem 0.5rem;
-    font-size: 0.8125rem;
   }
 
   .mural-tecnologias li {
     gap: 0.35rem;
-  }
-
-  .mural {
-    --ancho-letras: none;
   }
 }
 
