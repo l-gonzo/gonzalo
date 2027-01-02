@@ -45,7 +45,7 @@ export default function useMovimientos({
     let vigente = true
     const pedir = () =>
       biblioteca
-        .cargar(nombre)
+        .cargar(nombre, { priority: 'high' })
         .then(() => telon) // que no empiece detrás de la pantalla de carga
         .then(() => {
           if (!vigente) return undefined

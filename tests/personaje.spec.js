@@ -3,7 +3,7 @@ import clips from '../src/personaje/datos/clips.json' with { type: 'json' }
 import frames from '../src/personaje/datos/frames.json' with { type: 'json' }
 import transicion from '../src/personaje/datos/transicion.json' with { type: 'json' }
 import mirada from '../src/personaje/datos/mirada.json' with { type: 'json' }
-import { abrir, espiarFrames, expect, test } from './ayuda.js'
+import { abrir, espiarFrames, expect, ir, llegar, test } from './ayuda.js'
 
 const ultimo = (page) => page.evaluate(() => window.__vistos.at(-1) ?? '')
 const vio = (page, nombre) =>
@@ -145,6 +145,31 @@ test('al llegar a Inicio teclea, con sonido, y las letras se escriben', async ({
   expect(gestos).toEqual(['teclear', 'saludo'])
 })
 
+test('al volver a Inicio las letras ya están y solo saluda', async ({ page }) => {
+  await espiarFrames(page)
+  await abrir(page)
+  await vio(page, 'teclear') // se va a medio escribir
+  await ir(page, 'about')
+  await llegar(page, 'laptop')
+  const antes = await page.evaluate(() => window.__vistos.length)
+  await ir(page, 'home')
+  expect(await recortados(page)).toBe(0)
+  await expect(page.locator('.cursor-texto')).toHaveCount(0)
+  await llegar(page, 'personaje')
+  await expect
+    .poll(() => page.evaluate((n) => window.__vistos.slice(n).some((v) => v.startsWith('saludo')), antes), { timeout: 10_000 })
+    .toBe(true)
+  expect(await page.evaluate((n) => window.__vistos.slice(n).some((v) => v.startsWith('teclear')), antes)).toBe(false)
+})
+
+test('si se entra por otra sección, se escriben al llegar a Inicio', async ({ page }) => {
+  await espiarFrames(page)
+  await abrir(page, 'about')
+  await ir(page, 'home')
+  expect(await recortados(page)).toBeGreaterThan(5)
+  await expect.poll(() => recortados(page), { timeout: 15_000 }).toBe(0)
+})
+
 test('en pausa las letras se ven completas', async ({ page }) => {
   await abrir(page)
   await page.locator('.pausa').click()
@@ -155,6 +180,51 @@ test('en pausa las letras se ven completas', async ({ page }) => {
 
 test('las letras se escriben aunque el movimiento no llegue', async ({ page }) => {
   await page.route('**/clips/teclear/**', () => {}) // nunca responde
+  await espiarFrames(page)
   await abrir(page)
   await expect.poll(() => recortados(page), { timeout: 10_000 }).toBe(0)
+  await vio(page, 'saludo') // ya no teclea: sería a destiempo
 })
+
+for (const trabado of [false, true]) {
+  test(`el sonido y el tecleo van juntos${trabado ? ' aunque el equipo vaya lento' : ''}`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__diferencias = []
+      const { start } = AudioBufferSourceNode.prototype
+      AudioBufferSourceNode.prototype.start = function (cuando, desde) {
+        const { context } = this
+        const origen = context.currentTime - desde
+        window.__oido = () => context.currentTime - origen - (context.outputLatency || context.baseLatency)
+        return start.call(this, cuando, desde)
+      }
+    })
+    await espiarFrames(page)
+    await page.addInitScript(() => {
+      const vistos = window.__vistos
+      vistos.push = (nombre) => {
+        const [clip, frame] = nombre.split('/')
+        if (clip === 'teclear' && window.__oido) {
+          window.__diferencias.push(window.__oido() - (frame - 1) / 24)
+        }
+        return Array.prototype.push.call(vistos, nombre)
+      }
+    })
+    await abrir(page)
+    if (trabado) {
+      await page.evaluate(() => {
+        setInterval(() => {
+          const fin = performance.now() + 70
+          while (performance.now() < fin);
+        }, 110)
+      })
+    }
+    await vio(page, 'teclear')
+    await page.locator('.tocar').click() // pedir otro movimiento no lo adelanta al sonido
+    await vio(page, 'pulgar')
+    const diferencias = await page.evaluate(() => window.__diferencias)
+    expect(diferencias.length).toBeGreaterThan(20)
+    // La de en medio: un cuadro suelto puede atrasarse si el equipo se congela.
+    const orden = diferencias.map(Math.abs).sort((x, y) => x - y)
+    expect(orden[Math.floor(orden.length / 2)]).toBeLessThan(trabado ? 0.2 : 0.1)
+  })
+}

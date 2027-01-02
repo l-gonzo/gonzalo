@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { fps } from '../personaje/datos/frames.json'
 import { escucharTecleo } from '../personaje/tecleo.js'
 import { telon } from '../telon.js'
@@ -6,7 +6,7 @@ import { telon } from '../telon.js'
 // Frames del movimiento en los que se oyen las teclas: ahí aparecen las letras.
 const DESDE = 23
 const HASTA = 73
-const ESPERA = 2500 // ms: si el personaje no empieza (internet lento), se escriben solas
+const ESPERA = 3000 // ms: si el personaje no empieza (internet lento), se escriben solas
 
 // Lo que se escribe, en orden.
 const RENGLONES = '.saludo, h1, .roles [data-estado=actual], .entrar, .enlace, .tecnologias li'
@@ -35,12 +35,15 @@ function medir(renglon) {
 /**
  * Las letras de Inicio se escriben mientras el personaje teclea. Las letras ya están en la
  * página, recortadas: nada cambia de lugar y los lectores de pantalla las leen completas.
+ * Si se escriben solas avisa con `alEscribirSolas`, para que él ya no teclee a destiempo.
  * Devuelve la referencia del cursor de texto y si ya terminó.
  */
-export default function useEscritura(animado) {
+export default function useEscritura(animado, alEscribirSolas) {
   const cursorRef = useRef(null)
   const [escrito, setEscrito] = useState(!animado)
-  if (!animado && !escrito) setEscrito(true) // en pausa se ve todo
+  if (!animado && !escrito) setEscrito(true) // en pausa, o si ya se escribió, se ve todo
+
+  const avisar = useEffectEvent(() => alEscribirSolas())
 
   useLayoutEffect(() => {
     if (escrito) return undefined
@@ -55,6 +58,7 @@ export default function useEscritura(animado) {
     let letras = null // [renglón, orilla] de cada una
     let puestas = 0
     let empezo = false
+    let solas = false
     let reloj = 0
 
     const ponerCursor = (renglon, hasta) => {
@@ -82,6 +86,7 @@ export default function useEscritura(animado) {
     }
 
     const dejar = escucharTecleo((paso) => {
+      if (solas) return
       if (paso !== null) {
         empezo = true
         escribir(paso)
@@ -95,6 +100,8 @@ export default function useEscritura(animado) {
       ponerCursor(renglones[0], 0)
       reloj = setTimeout(() => {
         if (empezo) return
+        solas = true
+        avisar()
         const inicio = performance.now()
         reloj = setInterval(() => escribir(DESDE + ((performance.now() - inicio) * fps) / 1000), 1000 / fps)
       }, ESPERA)

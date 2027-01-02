@@ -69,7 +69,12 @@ export default function App() {
       className={`panel panel--${mostrada.id}`}
       data-sale={sale}
     >
-      {mostrada.contenido({ ...perfil, animado: reproduciendo })}
+      {mostrada.contenido({
+        ...perfil,
+        animado: reproduciendo,
+        escribe: personaje.escribe,
+        alEscribirSolas: personaje.saludar,
+      })}
     </main>
   )
 
@@ -133,7 +138,12 @@ export default function App() {
           onPointerEnter={personaje.acercarse}
           onClick={personaje.tocar}
         />
-        <Laptop texto={interfaz.abrirLaptop} abierta={adentro} cerca={cerca} />
+        <Laptop
+          texto={interfaz.abrirLaptop}
+          abierta={adentro}
+          cerca={cerca}
+          escrita={!personaje.escribe}
+        />
       </div>
 
       <div className="fundido" aria-hidden="true" />

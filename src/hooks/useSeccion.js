@@ -4,7 +4,7 @@ import { secciones } from '../secciones/index.jsx'
 
 const SALIDA = 170 // ms que tarda en irse una sección; igual que en estilos/panel.css
 
-const leerSeccion = () => {
+export const leerSeccion = () => {
   const id = window.location.hash.slice(1)
   return secciones.find((s) => s.id === id) ?? secciones[0]
 }

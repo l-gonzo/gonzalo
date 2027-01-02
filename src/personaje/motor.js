@@ -20,7 +20,7 @@ export const crearMemoria = () => ({
  * Elige qué movimiento toca, lo avanza y lo dibuja en cada cuadro. Si no se
  * `reproduce`, dibuja el frame actual y se detiene. Con `pose.posar` va a la pose base y
  * espera ahí. `alAvanzar` recibe en cada cuadro el movimiento y su frame, o null si se
- * detiene. Devuelve la función que lo apaga.
+ * detiene, y dice cuánto le falta para ir con su sonido. Devuelve la función que lo apaga.
  */
 export function iniciarMotor({
   canvas, memoria, pose, reposo, biblioteca, clips, mirada, fps, tamano, reproduciendo, alAvanzar,
@@ -30,6 +30,7 @@ export function iniciarMotor({
   let siguiente = null // pista que espera su turno
   let dibujado = -1
   let anterior
+  let atraso = null // frames que le faltan al movimiento para ir con su sonido
   let raf
 
   const abrir = (nombre, posicion) => {
@@ -70,6 +71,7 @@ export function iniciarMotor({
     pista = siguiente
     siguiente = null
     dibujado = -1
+    atraso = null
     lienzo.marcarAmplio(esAmplio())
   }
 
@@ -138,8 +140,8 @@ export function iniciarMotor({
 
   const avanzar = (segundos, objetivo, sigue) => {
     if (pista.nombre === MIRADA) girar(pista, sigue ? mirada.centro : objetivo, segundos)
-    else recorrer(pista, sigue, fps * segundos, segundos)
-    alAvanzar(pista.nombre, pista.posicion)
+    else recorrer(pista, { sigue, atraso, frames: fps * segundos, segundos })
+    atraso = alAvanzar(pista.nombre, pista.posicion)
     memoria.nombre = pista.nombre
     memoria.posicion = pista.posicion
   }
@@ -147,8 +149,11 @@ export function iniciarMotor({
   const posar = (segundos) => {
     alAvanzar(null)
     pose.lista = irAPose(pista, mirada.centro, fps * segundos, segundos)
-    memoria.nombre = pista.nombre
-    memoria.posicion = pista.posicion
+    const gesto = pista.nombre !== REPOSO && pista.nombre !== MIRADA
+    // Un gesto que se dejó a medias ya terminó: al volver no se retoma.
+    if (pose.lista && gesto) pista.posicion = pista.ultimo
+    memoria.nombre = pose.lista && gesto ? REPOSO : pista.nombre
+    memoria.posicion = pose.lista && gesto ? undefined : pista.posicion
   }
 
   const animarCuadro = (ahora) => {
@@ -166,11 +171,13 @@ export function iniciarMotor({
       const delta = anterior === undefined ? 0 : ahora - anterior
       pintar(visible, delta)
       soltarLejanos(paso)
-      // El tope evita un brinco al volver de otra pestaña.
-      const segundos = Math.min(delta, 1000 / fps) / 1000
+      // El tope evita un brinco al volver de otra pestaña. El del giro y la pose es menor
+      // para que no se pasen; un movimiento sí recupera el tiempo de un cuadro lento.
+      const tope = mirando || pose.posar ? 1000 / fps : 250
+      const segundos = Math.min(delta, tope) / 1000
       if (pose.posar) posar(segundos)
       else avanzar(segundos, objetivo, sigue)
-    }
+    } else if (!pose.posar) alAvanzar(pista.nombre, pista.posicion, true)
     anterior = ahora
     raf = requestAnimationFrame(animarCuadro)
   }

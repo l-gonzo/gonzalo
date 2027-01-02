@@ -64,8 +64,10 @@ function Entrar({ texto }) {
   )
 }
 
-export default function Inicio({ saludo, nombre, roles, principales, interfaz, animado }) {
-  const [cursorRef, escrito] = useEscritura(animado)
+export default function Inicio({
+  saludo, nombre, roles, principales, interfaz, animado, escribe, alEscribirSolas,
+}) {
+  const [cursorRef, escrito] = useEscritura(animado && escribe, alEscribirSolas)
   return (
     <>
       <p className="saludo">{saludo}</p>
